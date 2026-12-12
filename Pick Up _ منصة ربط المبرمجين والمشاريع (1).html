@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pick Up | منصة ربط المبرمجين والمشاريع</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    body {
+      /* Pure transparent-feeling white fading from radiant glowing purple at the bottom upward */
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(ellipse 85% 48% at 50% 100%, rgba(139, 92, 246, 0.30) 0%, rgba(168, 85, 247, 0.14) 45%, transparent 78%),
+        linear-gradient(to top, rgba(139, 92, 246, 0.20) 0%, rgba(196, 181, 253, 0.08) 32%, rgba(255, 255, 255, 0.98) 68%, #ffffff 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #000000;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-enter {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes viewSmoothIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-enter {
+      animation: viewSmoothIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Varied & Cohesive Button Colors (Settings button stays black) */
+    .btn-primary-pu {
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+      color: #ffffff;
+      transition: filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary-pu:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 18px -6px rgba(91, 33, 182, 0.45);
+    }
+
+    .btn-wa-pu {
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #ffffff;
+      transition: filter 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-wa-pu:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 14px -4px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-call-pu {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      transition: filter 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-call-pu:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-soft-pu {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #d1d5db;
+      color: #000000;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .btn-soft-pu:hover {
+      border-color: #6d28d9;
+      background: #f5f3ff;
+    }
+
+    .btn-profile-pu {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 1.5px solid #c7d2fe;
+      color: #3730a3;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-profile-pu:hover {
+      background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+      border-color: #6366f1;
+    }
+
+    .btn-comments-pu {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-comments-pu:hover {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #f59e0b;
+    }
+
+    .btn-country-pu {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+      border: 1.5px solid #99f6e4;
+      color: #0f766e;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-country-pu:hover {
+      background: linear-gradient(135deg, #ccfbf1 0%, #cffafe 100%);
+      border-color: #14b8a6;
+    }
+
+    .btn-back-pu {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border: 1.5px solid #c4b5fd;
+      color: #4c1d95;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-back-pu:hover {
+      background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+      border-color: #7c3aed;
+    }
+
+    .gear-btn {
+      background: #ffffff;
+      border: 1.5px solid #d1d5db;
+      color: #000000;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .gear-btn:hover {
+      border-color: #000000;
+      background: #f8fafc;
+    }
+
+    /* No jump/scale on reaction or + buttons */
+    .btn-react-pu {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-plus-save {
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gear-btn:hover svg {
+      transform: rotate(60deg);
+      transition: transform 0.35s ease;
+    }
+
+    /* Letter-only colors for Monthly Rating */
+    .letter-A { color: #2563eb; }
+    .letter-B { color: #16a34a; }
+    .letter-C { color: #eab308; }
+    .letter-D { color: #f97316; }
+
+    .dev-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .dev-card:hover {
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.14);
+      border-color: #94a3b8;
+    }
+
+    .modal-backdrop { animation: fadeSlideUp 0.2s ease-out; }
+
+    .star-bar {
+      touch-action: none;
+      user-select: none;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="min-h-screen flex flex-col text-black antialiased selection:bg-violet-200 selection:text-black">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Brand: Pick Up with PU square -->
+      <button id="navHomeBtn" class="flex items-center gap-1.5 sm:gap-2.5 group focus:outline-none shrink-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white font-black text-sm sm:text-base tracking-tight shadow-md">
+          PU
+        </div>
+        <div id="navBrandTextWrap" class="text-right">
+          <div class="font-black text-base sm:text-xl leading-none text-black tracking-tight whitespace-nowrap">
+            Pick Up
+          </div>
+          <p id="navSubtitle" class="text-[11px] text-slate-700 font-semibold mt-0.5 hidden sm:block whitespace-nowrap">منصة ربط المبرمجين بالمشاريع</p>
+        </div>
+      </button>
+
+      <!-- Right Controls: Language Switcher + Country Picker + User Photo & Settings Gear -->
+      <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+        <button id="langToggleBtn" type="button"
+          class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] sm:text-xs font-black text-black flex items-center gap-1 sm:gap-1.5 transition whitespace-nowrap shrink-0">
+          <span>🌐</span>
+          <span id="langToggleLabel">EN</span>
+        </button>
+        <div class="hidden relative min-w-0" id="countryDropdownWrap">
+          <button id="countryMenuBtn" type="button"
+            class="btn-country-pu px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-extrabold flex items-center gap-1 sm:gap-1.5 max-w-[96px] sm:max-w-[180px] min-w-0">
+            <span class="shrink-0">🌍</span>
+            <span id="countryBtnLabel" class="truncate">كل الدول</span>
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-700 transition-transform shrink-0" id="countryChevron" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="authUserArea" class="shrink-0"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PLATFORM VIEW -->
+  <main id="platformView" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- How the Site Works -->
+    <section class="relative overflow-hidden rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200 p-5 sm:p-7 shadow-sm">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h1 class="text-lg sm:text-2xl font-black text-black flex items-center gap-2">
+            <span>🧭</span>
+            <span id="howTitle">كيف يعمل موقع Pick Up؟</span>
+          </h1>
+          <span id="howSub" class="text-xs text-slate-700 font-bold">3 خطوات بسيطة للوصول للمبرمج المناسب</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-violet-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">1</span>
+            <div>
+              <h3 id="step1Title" class="font-extrabold text-sm text-black">اختر التخصص والدولة</h3>
+              <p id="step1Desc" class="text-xs text-slate-700 mt-0.5 leading-relaxed">حدد النظام المطلوب والدولة من الأعلى لعرض المبرمجين المتاحين.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">2</span>
+            <div>
+              <h3 id="step2Title" class="font-extrabold text-sm text-black">راجع الملف والتقييم</h3>
+              <p id="step2Desc" class="text-xs text-slate-700 mt-0.5 leading-relaxed">افتح صفحة المبرمج لمشاهدة شهاداته وتقييمه الشهري لآخر 3 شهور.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0 shadow-sm">3</span>
+            <div>
+              <h3 id="step3Title" class="font-extrabold text-sm text-black">تواصل مباشرة</h3>
+              <p id="step3Desc" class="text-xs text-slate-700 mt-0.5 leading-relaxed">احفظ المبرمج بعلامة + أو تواصل معه فوراً عبر واتساب أو الهاتف.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialties & Monthly Rating Filter Bar -->
+    <section class="bg-white/90 backdrop-blur-sm rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🗂️</span>
+          <h2 id="catSectionTitle" class="text-base sm:text-lg font-black text-black">الأنظمة والتخصصات</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-2xl border border-slate-200">
+          <span id="gradeFilterLabel" class="text-xs font-extrabold text-black mx-1">التقييم الشهري:</span>
+          <button id="gradeAllBtn" data-grade="all" class="grade-filter-btn px-2.5 py-1 rounded-xl text-xs font-extrabold bg-violet-600 text-white transition">الكل</button>
+          <button data-grade="A" class="grade-filter-btn px-2.5 py-1 rounded-xl text-sm font-black bg-white border border-slate-300 transition"><span class="letter-A">A</span></button>
+          <button data-grade="B" class="grade-filter-btn px-2.5 py-1 rounded-xl text-sm font-black bg-white border border-slate-300 transition"><span class="letter-B">B</span></button>
+          <button data-grade="C" class="grade-filter-btn px-2.5 py-1 rounded-xl text-sm font-black bg-white border border-slate-300 transition"><span class="letter-C">C</span></button>
+          <button data-grade="D" class="grade-filter-btn px-2.5 py-1 rounded-xl text-sm font-black bg-white border border-slate-300 transition"><span class="letter-D">D</span></button>
+        </div>
+      </div>
+
+      <div id="categoryPills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+    </section>
+
+    <!-- Results Header & Month Switcher -->
+    <section class="flex flex-wrap items-center justify-between gap-3 bg-white/90 px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex items-center gap-2 text-sm font-bold text-black">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span><span id="resultsCountLabel">عدد المبرمجين:</span> <span id="resultsCount" class="font-black">0</span></span>
+        <span id="activeFilterSummary" class="text-xs text-slate-600 font-semibold"></span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label id="monthSelectLabel" for="monthSelect" class="text-xs font-bold text-black">الشهر:</label>
+        <select id="monthSelect" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-xs font-extrabold text-black cursor-pointer outline-none focus:border-black">
+          <option value="dec">ديسمبر 2026</option>
+          <option value="nov">نوفمبر 2026</option>
+          <option value="oct">أكتوبر 2026</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Programmers Grid -->
+    <section id="programmersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="hidden text-center py-12 px-6 bg-white/90 rounded-3xl border border-dashed border-slate-300">
+      <div class="text-4xl mb-2">🗂️</div>
+      <h3 id="emptyTitle" class="text-base font-extrabold text-black mb-1">لا يوجد مبرمجون مطابقون</h3>
+      <p id="emptySub" class="text-xs text-slate-600 mb-4">جرب اختيار دولة أو تخصصاً آخر.</p>
+      <button id="clearAllBtn" class="btn-primary-pu px-5 py-2 rounded-xl font-bold text-xs sm:text-sm">
+        <span id="clearAllLabel">إظهار الكل</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- READ-ONLY PROGRAMMER PROFILE PAGE VIEW -->
+  <section id="programmerProfileView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 card-enter">
+    <div class="flex items-center justify-between gap-3">
+      <button id="backFromProfileBtn" class="btn-back-pu px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-2.5 shadow-sm">
+        <svg class="w-6 h-6 text-violet-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+        <span id="backFromProfileLabel">العودة للصفحة الرئيسية</span>
+      </button>
+      <span id="profileViewBadge" class="px-3 py-1 rounded-xl bg-white/90 border border-slate-200 text-black text-xs font-extrabold">صفحة العرض</span>
+    </div>
+
+    <div id="programmerProfileContent" class="bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200 shadow-lg overflow-hidden"></div>
+  </section>
+
+  <!-- FULL-PAGE SETTINGS & ACCOUNT VIEW -->
+  <section id="settingsView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 card-enter">
+    <div class="flex items-center justify-between gap-3">
+      <button id="backFromSettingsBtn" class="btn-back-pu px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-2.5 shadow-sm">
+        <svg class="w-6 h-6 text-violet-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+        <span id="backFromSettingsLabel">العودة للصفحة الرئيسية</span>
+      </button>
+      <h2 class="text-base sm:text-lg font-black text-black flex items-center gap-2">
+        <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span id="settingsHeaderLabel">الإعدادات والحساب</span>
+      </h2>
+    </div>
+
+    <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <!-- Navigation Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-slate-100 p-2 m-4 sm:m-6 mb-0 rounded-2xl text-xs">
+        <button data-stab="profile" id="stabProfileBtn" class="stab-btn py-2.5 px-2 rounded-xl font-extrabold bg-white text-black shadow-sm transition">بياناتي</button>
+        <button data-stab="mydev" id="stabMyDevBtn" class="stab-btn py-2.5 px-2 rounded-xl font-extrabold text-slate-700 hover:text-black transition">ملف المبرمج</button>
+        <button data-stab="stats" id="stabStatsBtn" class="stab-btn py-2.5 px-2 rounded-xl font-extrabold text-slate-700 hover:text-black transition">إحصائياتي</button>
+        <button data-stab="mail" class="stab-btn py-2.5 px-2 rounded-xl font-extrabold text-slate-700 hover:text-black transition flex items-center justify-center gap-1.5">
+          <span id="stabMailText">البريد</span>
+          <span id="mailBadgeCount" class="px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black">0</span>
+        </button>
+        <button data-stab="saved" class="stab-btn py-2.5 px-2 rounded-xl font-extrabold text-slate-700 hover:text-black transition"><span id="stabSavedText">المحفوظات</span> (<span id="settingsSavedCount">0</span>)</button>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5">
+        <!-- Tab 1: User Info -->
+        <form id="userProfileForm" class="space-y-4">
+          <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <img id="settingsUserPhotoPreview" src="" alt="صورة المستخدم" class="w-16 h-16 rounded-2xl object-cover border border-slate-300 bg-white" />
+            <div class="space-y-1.5">
+              <label id="setPhotoLabel" class="block text-xs font-extrabold text-black">صورة الحساب</label>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer hover:bg-indigo-700 transition">
+                <span id="setChangePhotoBtnText">تغيير الصورة</span>
+                <input id="settingsPhotoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="space-y-1">
+              <label id="setNameLabel" class="text-xs font-extrabold text-black">الاسم</label>
+              <input id="setUserName" type="text" readonly disabled class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-600 cursor-not-allowed" />
+            </div>
+            <div class="space-y-1">
+              <label id="setPhoneLabel" class="text-xs font-extrabold text-black">رقم الهاتف</label>
+              <input id="setUserPhone" type="tel" dir="ltr" readonly disabled class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-right text-slate-600 cursor-not-allowed" />
+            </div>
+            <div class="space-y-1">
+              <label id="setEmailLabel" class="text-xs font-extrabold text-black">البريد الإلكتروني</label>
+              <input id="setUserEmail" type="email" dir="ltr" readonly disabled class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-right text-slate-600 cursor-not-allowed" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label id="setCountryLabel" class="text-xs font-extrabold text-black">الدولة</label>
+              <input id="setUserCountry" type="text" placeholder="أدخل دولتك" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white transition" />
+            </div>
+            <div class="space-y-1">
+              <label id="setCityLabel" class="text-xs font-extrabold text-black">المدينة</label>
+              <input id="setUserCity" type="text" placeholder="أدخل مدينتك" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white transition" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary-pu w-full py-3 rounded-xl text-sm font-extrabold">
+            <span id="setSaveBtnText">حفظ التعديلات</span>
+          </button>
+        </form>
+
+        <!-- Tab 2: My Programmer Page -->
+        <div id="settingsMyDevTab" class="hidden space-y-4">
+          <div id="myDevEntryCard" class="space-y-4">
+            <div id="myDevEmptyPrompt" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3">
+              <div class="text-4xl">👨‍💻</div>
+              <h3 id="myDevPromptTitle" class="text-base sm:text-lg font-black text-black">أنشئ صفحتك كمبرمج على Pick Up</h3>
+              <p id="myDevPromptSub" class="text-xs text-slate-700 max-w-md mx-auto">أضف تخصصك ومهاراتك وشهاداتك ليتمكن العملاء من العثور عليك والتواصل معك مباشرة.</p>
+              <button id="openCreateDevBtn" type="button" class="btn-primary-pu px-6 py-3 rounded-xl text-sm font-extrabold">
+                <span id="openCreateDevBtnText">إنشاء صفحتي الخاصة</span>
+              </button>
+            </div>
+
+            <div id="myDevPublishedPreview" class="hidden rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+              <div id="myDevPreviewBody" class="p-4 sm:p-5 space-y-4"></div>
+              <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+                <button id="openEditDevBtn" type="button" class="btn-primary-pu px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex-1 sm:flex-none">
+                  <span id="openEditDevBtnText">✏️ تعديل صفحتي</span>
+                </button>
+                <button id="previewMyFullPageBtn" type="button" class="btn-profile-pu px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex-1 sm:flex-none">
+                  <span id="previewFullPageBtnText">👁️ معاينة الصفحة الكاملة</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form id="myDevForm" class="hidden space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 id="myDevFormTitle" class="text-base font-black text-black">بيانات صفحتي كمبرمج</h3>
+              <button id="cancelMyDevFormBtn" type="button" class="text-xs font-bold text-black hover:underline">إلغاء</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label id="devFormNameLabel" class="text-xs font-extrabold text-black">الاسم</label>
+                <input id="devFormName" type="text" readonly disabled class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-600 cursor-not-allowed" />
+              </div>
+              <div class="space-y-1">
+                <label id="devFormAgeLabel" class="text-xs font-extrabold text-black">السن</label>
+                <input id="devFormAge" type="number" min="16" max="80" placeholder="مثال: 27" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1 relative" id="devCatDropdownWrap">
+                <label id="devFormCatLabel" class="text-xs font-extrabold text-black">القسم / النظام</label>
+                <input id="devFormCategory" type="hidden" value="web" />
+                <button id="devCatBtn" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black flex items-center justify-between hover:border-violet-500 transition">
+                  <span id="devCatBtnLabel" class="flex items-center gap-2"><span>🌐</span><span>مواقع الويب</span></span>
+                  <svg id="devCatChevron" class="w-4 h-4 text-slate-600 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="devCatMenuList" class="hidden absolute right-0 left-0 mt-1.5 bg-white rounded-2xl shadow-2xl border border-slate-200 py-1.5 z-50 card-enter"></div>
+              </div>
+              <div class="space-y-1">
+                <label id="devFormRoleLabel" class="text-xs font-extrabold text-black">المسمى الوظيفي</label>
+                <input id="devFormRole" type="text" placeholder="مثال: مطور تطبيقات ويب Full-Stack" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white" />
+              </div>
+            </div>
+
+            <div id="devCustomCategoryWrap" class="hidden space-y-1 card-enter">
+              <label id="devFormCustomCatLabel" class="text-xs font-extrabold text-black">اكتب اسم القسم الخاص بك</label>
+              <input id="devFormCustomCategory" type="text" placeholder="مثال: تطوير الألعاب أو برمجة أنظمة ERP أو الأمن السحابي" class="w-full px-3.5 py-2.5 rounded-xl bg-violet-50/60 border border-violet-300 text-sm font-bold text-black outline-none focus:border-violet-600 focus:bg-white transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label id="devFormCountryLabel" class="text-xs font-extrabold text-black">الدولة</label>
+                <input id="devFormCountry" type="text" placeholder="مثال: مصر" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label id="devFormCityLabel" class="text-xs font-extrabold text-black">المدينة</label>
+                <input id="devFormCity" type="text" placeholder="مثال: القاهرة" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label id="devFormSkillsLabel" class="text-xs font-extrabold text-black">المهارات (افصل بينها بفاصلة)</label>
+              <input id="devFormSkills" type="text" placeholder="مثال: React, Node.js, TypeScript, Tailwind" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-black outline-none focus:border-black focus:bg-white" />
+            </div>
+
+            <div class="space-y-1">
+              <label id="devFormDescLabel" class="text-xs font-extrabold text-black">وصف التخصص</label>
+              <textarea id="devFormDesc" rows="3" placeholder="مثال: أبني منصات ويب سريعة ومتاجر إلكترونية متكاملة بخبرة 5 سنوات..." required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-black outline-none focus:border-black focus:bg-white"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <label id="devFormPhotoLabel" class="block text-xs font-extrabold text-black">الصورة الشخصية</label>
+                <input id="myDevPhotoUpload" type="file" accept="image/*" class="block w-full text-xs text-black file:ml-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label id="devFormCertsLabel" class="block text-xs font-extrabold text-black">إضافة صور شهادات (بحد أقصى 4)</label>
+                  <span id="myDevCertCountBadge" class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-black">0 / 4</span>
+                </div>
+                <input id="myDevCertUpload" type="file" accept="image/*" multiple class="block w-full text-xs text-black file:ml-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" />
+                <p id="myDevCertLimitNote" class="hidden text-[11px] font-bold text-amber-700"><span id="myDevCertLimitNoteText">وصلت للحد الأقصى (4 شهادات) — يمكنك حذف شهادة لتعديلها.</span></p>
+              </div>
+            </div>
+
+            <div id="myDevCertsPreview" class="flex flex-wrap gap-2"></div>
+
+            <p id="myDevFormError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+            <button id="myDevSubmitBtn" type="submit" class="btn-primary-pu w-full py-3 rounded-xl text-sm font-extrabold">
+              رفع الصفحة
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Activity Statistics & Monthly 4-Color Graph -->
+        <div id="settingsStatsTab" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <div>
+              <h3 id="statsTitle" class="text-sm sm:text-base font-black text-black">إحصائيات النشاط الشهري</h3>
+              <p id="statsSub" class="text-xs text-slate-600 font-semibold">مستوى التفاعل والإنجاز اليومي خلال الشهر</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label id="statsMonthLabel" for="statsMonthSelect" class="text-xs font-extrabold text-black">الشهر:</label>
+              <select id="statsMonthSelect" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-black outline-none focus:border-black cursor-pointer">
+                <option value="dec">ديسمبر 2026</option>
+                <option value="nov">نوفمبر 2026</option>
+                <option value="oct">أكتوبر 2026</option>
+                <option value="sep">سبتمبر 2026</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4-Color Weekly Activity Bar Graph -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 space-y-4">
+            <div id="statsGraphBars" class="grid grid-cols-7 gap-2 sm:gap-4 items-end h-52 pt-6 pb-2 border-b border-slate-200">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- 4-Color Legend -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs font-extrabold text-black">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#2563eb] inline-block"></span> A</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#16a34a] inline-block"></span> B</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#fde047] border border-amber-300 inline-block"></span> C</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#f97316] inline-block"></span> D</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Mail / Inbox with Red Unread Badge & Mark as Read -->
+        <div id="settingsMailTab" class="hidden space-y-3"></div>
+
+        <!-- Tab 5: Saved Programmers List -->
+        <div id="settingsSavedTab" class="hidden space-y-2.5"></div>
+      </div>
+
+      <!-- Footer with Red Logout Text -->
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-xs text-black font-bold">Pick Up</span>
+        <button id="settingsLogoutBtn" type="button" class="px-4 py-2 rounded-xl hover:bg-red-50 text-red-600 font-black text-sm transition">
+          <span id="logoutBtnText">تسجيل الخروج</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATION VIEW -->
+  <section id="authView" class="hidden min-h-[calc(100vh-4rem)] py-8 px-4 flex items-center justify-center">
+    <div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden card-enter">
+      <div class="bg-gradient-to-r from-violet-700 to-indigo-600 p-6 text-white">
+        <h2 class="text-lg sm:text-2xl font-black leading-snug" id="authHeaderTitle">إنشاء حساب جديد في Pick Up</h2>
+        <p id="authHeaderSub" class="text-indigo-100 text-xs sm:text-sm mt-1.5 leading-relaxed">سجل الدخول أولاً للوصول إلى جميع المبرمجين وخدمات المنصة</p>
+      </div>
+
+      <div class="grid grid-cols-2 bg-slate-100 p-1.5 m-6 mb-0 rounded-2xl">
+        <button id="tabSignup" class="py-2.5 rounded-xl text-sm font-extrabold bg-white text-black shadow-sm transition">حساب جديد</button>
+        <button id="tabLogin" class="py-2.5 rounded-xl text-sm font-extrabold text-slate-600 hover:text-black transition">تسجيل الدخول</button>
+      </div>
+
+      <form id="authForm" class="p-6 space-y-4" novalidate>
+        <div id="nameFieldWrap" class="space-y-1.5">
+          <label id="authNameLabel" class="block text-xs font-extrabold text-black">اسم الشخص بالكامل <span class="text-rose-500">*</span></label>
+          <input id="authName" type="text" placeholder="مثال: أحمد محمد علي"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-black outline-none text-sm font-semibold text-black transition" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label id="authEmailLabel" class="block text-xs font-extrabold text-black">البريد الإلكتروني <span class="text-rose-500">*</span></label>
+          <input id="authEmail" type="email" placeholder="name@example.com" dir="ltr"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-black outline-none text-sm font-semibold text-black text-right transition" />
+        </div>
+
+        <div id="phoneFieldWrap" class="space-y-1.5">
+          <label id="authPhoneLabel" class="block text-xs font-extrabold text-black">رقم الهاتف <span class="text-rose-500">*</span></label>
+          <input id="authPhone" type="tel" placeholder="+20 100 123 4567" dir="ltr"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-black outline-none text-sm font-semibold text-black text-right transition" />
+        </div>
+
+        <div id="countryFieldWrap" class="space-y-1.5">
+          <label id="authCountryFieldLabel" class="block text-xs font-extrabold text-black">الدولة <span class="text-rose-500">*</span></label>
+          <input id="authCountryInput" type="hidden" value="" />
+          <button id="authCountryBtn" type="button"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 hover:border-violet-500 text-sm font-bold text-black flex items-center justify-between transition">
+            <span id="authCountryLabel" class="text-slate-500">اختر دولتك من دول الشرق الأوسط...</span>
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <label id="authPassLabel" class="block text-xs font-extrabold text-black">كلمة المرور <span class="text-rose-500">*</span></label>
+          <div class="relative">
+            <input id="authPassword" type="password" placeholder="8 أحرف على الأقل (كبيرة، صغيرة، أرقام ورموز)"
+              class="w-full pr-4 pl-12 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-black outline-none text-sm font-semibold text-black transition" />
+            <button type="button" id="togglePassBtn" aria-label="إظهار أو إخفاء كلمة المرور"
+              class="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-black hover:bg-slate-200 transition">
+              <svg id="eyeIcon1" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+          <div id="passStrengthWrap" class="hidden space-y-1 pt-1">
+            <div class="grid grid-cols-4 gap-1.5 h-1.5">
+              <span id="psBar1" class="rounded-full bg-slate-200 transition-colors"></span>
+              <span id="psBar2" class="rounded-full bg-slate-200 transition-colors"></span>
+              <span id="psBar3" class="rounded-full bg-slate-200 transition-colors"></span>
+              <span id="psBar4" class="rounded-full bg-slate-200 transition-colors"></span>
+            </div>
+            <p id="passStrengthLabel" class="text-[11px] font-bold text-slate-600"></p>
+          </div>
+        </div>
+
+        <div id="confirmPassWrap" class="space-y-1.5">
+          <label id="authConfirmLabel" class="block text-xs font-extrabold text-black">تأكيد كلمة المرور <span class="text-rose-500">*</span></label>
+          <div class="relative">
+            <input id="authConfirmPassword" type="password" placeholder="أعد كتابة كلمة المرور"
+              class="w-full pr-4 pl-12 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-black outline-none text-sm font-semibold text-black transition" />
+            <button type="button" id="toggleConfirmPassBtn" aria-label="إظهار أو إخفاء تأكيد كلمة المرور"
+              class="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-black hover:bg-slate-200 transition">
+              <svg id="eyeIcon2" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+          <p id="passMatchHint" class="text-xs font-bold hidden"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-300 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" id="robotCheckBtn"
+              class="w-7 h-7 rounded-lg border-2 border-black bg-white flex items-center justify-center transition-all focus:outline-none">
+              <span id="robotCheckInner" class="text-sm font-black"></span>
+            </button>
+            <div>
+              <p id="robotTitle" class="text-sm font-extrabold text-black">أنا لست برنامج روبوت</p>
+              <p id="robotSubtext" class="text-[11px] text-slate-600 font-semibold">اضغط للتحقق الأمني قبل المتابعة</p>
+            </div>
+          </div>
+          <span id="robotBrandBadge" class="text-xs font-extrabold text-black">حماية Pick Up</span>
+        </div>
+
+        <div id="robotChallengeBox" class="hidden p-3.5 rounded-2xl bg-slate-100 border border-slate-300 space-y-2 card-enter">
+          <p id="robotChallengePrompt" class="text-xs font-extrabold text-black">تحقق سريع: اختر إيموجي 🤩 لإثبات أنك إنسان:</p>
+          <div id="robotOptions" class="flex items-center gap-2 flex-wrap"></div>
+        </div>
+
+        <div id="authErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold"></div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full btn-primary-pu py-3.5 rounded-2xl font-black text-base shadow-lg">
+          <span id="authSubmitLabel">إنشاء الحساب والدخول</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- GLOBAL FOOTER FOR ALL PAGES -->
+  <footer class="mt-auto border-t border-slate-200/80 bg-white/80 backdrop-blur-md py-4 px-4 text-center">
+    <p class="text-xs sm:text-sm font-bold text-slate-700 flex items-center justify-center gap-2 flex-wrap">
+      <span>جميع الحقوق محفوظة لـ</span>
+      <a href="https://www.instagram.com/elite.blast/" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 text-white font-black text-xs shadow-sm hover:brightness-110 transition" dir="ltr">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5ZM17.25 5.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/>
+        </svg>
+        <span>@elite.blast</span>
+      </a>
+    </p>
+  </footer>
+
+  <!-- SEARCHABLE MIDDLE EAST COUNTRY PICKER MODAL -->
+  <div id="countryPickerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[85vh] card-enter">
+      <div class="p-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🌍</span>
+          <div>
+            <h3 id="countryModalTitle" class="text-base font-black">اختر الدولة</h3>
+            <p id="countryModalSub" class="text-[11px] text-teal-100 font-semibold">دول الشرق الأوسط مرتبة أبجدياً</p>
+          </div>
+        </div>
+        <button id="closeCountryModalBtn" type="button" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-black transition">✕</button>
+      </div>
+
+      <div class="p-3.5 border-b border-slate-200 bg-slate-50">
+        <div class="relative">
+          <input id="countrySearchInput" type="text" placeholder="ابحث عن اسم الدولة..."
+            class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-teal-600 outline-none text-sm font-bold text-black transition" />
+          <svg class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="countryModalList" class="p-3 overflow-y-auto overscroll-contain space-y-1.5 flex-1 scroll-smooth"></div>
+    </div>
+  </div>
+
+  <!-- COMMENTS MODAL -->
+  <div id="commentsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col modal-backdrop">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-violet-700 to-indigo-600 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <h3 id="commentsModalTitle" class="text-base sm:text-lg font-black truncate">التعليقات</h3>
+          <span id="commentsModalSubtitle" class="px-2 py-0.5 rounded-lg bg-white/20 text-xs font-extrabold whitespace-nowrap">⭐ 5.0</span>
+        </div>
+        <button id="closeCommentsBtn" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-bold transition shrink-0">✕</button>
+      </div>
+
+      <div id="commentsList" class="p-4 overflow-y-auto space-y-2.5 flex-1 bg-slate-50"></div>
+
+      <form id="addCommentForm" class="p-4 bg-white border-t border-slate-200 space-y-3">
+        <div class="flex items-center justify-between gap-2 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+          <span id="commentAuthorLabel" class="text-xs font-bold text-slate-600 whitespace-nowrap">التعليق باسم:</span>
+          <span id="commentLockedAuthor" class="text-xs font-black text-black whitespace-nowrap"></span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200 overflow-hidden">
+          <span id="commentStarLabel" class="text-xs font-extrabold text-black whitespace-nowrap shrink-0">تقييمك:</span>
+          <div id="interactiveStarBar" class="star-bar flex items-center gap-1 cursor-pointer shrink-0" dir="rtl"></div>
+          <span id="starValueLabel" class="text-xs font-black text-black whitespace-nowrap shrink-0">5 / 5</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="commentEmojiLabel" class="text-xs font-bold text-black whitespace-nowrap">تعبيرك:</span>
+          <button type="button" data-emoji="🤩" class="comment-emoji-pick btn-react-pu px-2.5 py-1 rounded-xl bg-slate-200 border border-black text-base">🤩</button>
+          <button type="button" data-emoji="😐" class="comment-emoji-pick btn-react-pu px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-300 text-base">😐</button>
+          <button type="button" data-emoji="😡" class="comment-emoji-pick btn-react-pu px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-300 text-base">😡</button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="commentTextInput" type="text" placeholder="اكتب تعليقك هنا..." required
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-black outline-none text-xs font-semibold text-black" />
+          <button type="submit" class="btn-primary-pu px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
+            <span id="commentPostBtnText">نشر</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-[60] space-y-2 pointer-events-none"></div>
+
+  <script>
+    function makeAvatarUri(initials, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="160" height="160" rx="32" fill="url(#g)"/>
+        <circle cx="80" cy="60" r="26" fill="rgba(255,255,255,0.28)"/>
+        <path d="M36 144c4-28 24-42 44-42s40 14 44 42" fill="rgba(255,255,255,0.28)"/>
+        <text x="80" y="92" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="38" font-weight="bold">${initials}</text>
+      </svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function makeCertUri(title) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+        <rect width="320" height="180" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+        <rect x="10" y="10" width="300" height="160" rx="10" fill="none" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="160" cy="52" r="18" fill="#f59e0b"/>
+        <text x="160" y="57" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">✓</text>
+        <text x="160" y="96" text-anchor="middle" fill="#78350f" font-family="Arial" font-size="13" font-weight="bold">شهادة مهنية معتمدة</text>
+        <text x="160" y="122" text-anchor="middle" fill="#92400e" font-family="Arial" font-size="11">${title}</text>
+      </svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    const COUNTRY_FLAGS = {
+      'الأردن': '🇯🇴',
+      'الإمارات': '🇦🇪',
+      'إيران': '🇮🇷',
+      'البحرين': '🇧🇭',
+      'الجزائر': '🇩🇿',
+      'السعودية': '🇸🇦',
+      'السودان': '🇸🇩',
+      'العراق': '🇮🇶',
+      'الكويت': '🇰🇼',
+      'المغرب': '🇲🇦',
+      'اليمن': '🇾🇪',
+      'تركيا': '🇹🇷',
+      'تونس': '🇹🇳',
+      'سوريا': '🇸🇾',
+      'عُمان': '🇴🇲',
+      'فلسطين': '🇵🇸',
+      'قبرص': '🇨🇾',
+      'قطر': '🇶🇦',
+      'لبنان': '🇱🇧',
+      'ليبيا': '🇱🇾',
+      'مصر': '🇪🇬'
+    };
+    const COUNTRIES_LIST = Object.keys(COUNTRY_FLAGS).sort((a, b) => a.localeCompare(b, 'ar'));
+
+    const COUNTRY_EN = {
+      'الأردن': 'Jordan', 'الإمارات': 'UAE', 'إيران': 'Iran', 'البحرين': 'Bahrain',
+      'الجزائر': 'Algeria', 'السعودية': 'Saudi Arabia', 'السودان': 'Sudan', 'العراق': 'Iraq',
+      'الكويت': 'Kuwait', 'المغرب': 'Morocco', 'اليمن': 'Yemen', 'تركيا': 'Turkey',
+      'تونس': 'Tunisia', 'سوريا': 'Syria', 'عُمان': 'Oman', 'فلسطين': 'Palestine',
+      'قبرص': 'Cyprus', 'قطر': 'Qatar', 'لبنان': 'Lebanon', 'ليبيا': 'Libya', 'مصر': 'Egypt'
+    };
+
+    const PROGRAMMERS_EN = {};
+
+    const DAY_EN = {
+      'السبت': 'Sat', 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue',
+      'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri'
+    };
+
+    const CAT_EN = {
+      all: 'All', web: 'Websites', security: 'Security Systems', ai: 'Artificial Intelligence',
+      mobile: 'Mobile Apps', uiux: 'UI/UX Design', cloud: 'Cloud & Data', other: 'Other'
+    };
+
+    const MONTH_EN = { dec: 'December 2026', nov: 'November 2026', oct: 'October 2026', sep: 'September 2026' };
+    const MONTH_AR = { dec: 'ديسمبر 2026', nov: 'نوفمبر 2026', oct: 'أكتوبر 2026', sep: 'سبتمبر 2026' };
+
+    const I18N = {
+      ar: {
+        navSubtitle: 'منصة ربط المبرمجين بالمشاريع',
+        langToggle: 'EN',
+        allCountries: 'كل الدول',
+        howTitle: 'كيف يعمل موقع Pick Up؟',
+        howSub: '3 خطوات بسيطة للوصول للمبرمج المناسب',
+        step1Title: 'اختر التخصص والدولة',
+        step1Desc: 'حدد النظام المطلوب والدولة من الأعلى لعرض المبرمجين المتاحين.',
+        step2Title: 'راجع الملف والتقييم',
+        step2Desc: 'افتح صفحة المبرمج لمشاهدة شهاداته وتقييمه الشهري لآخر 3 شهور.',
+        step3Title: 'تواصل مباشرة',
+        step3Desc: 'احفظ المبرمج بعلامة + أو تواصل معه فوراً عبر واتساب أو الهاتف.',
+        catSectionTitle: 'الأنظمة والتخصصات',
+        gradeFilterLabel: 'التقييم الشهري:',
+        all: 'الكل',
+        resultsCountLabel: 'عدد المبرمجين:',
+        monthLabel: 'الشهر:',
+        emptyTitle: 'لا يوجد مبرمجون مطابقون',
+        emptySub: 'جرب اختيار دولة أو تخصصاً آخر.',
+        emptyNoDevsTitle: 'لا يوجد مبرمجون منشورون حالياً',
+        emptyNoDevsSub: 'يمكنك إنشاء صفحتك الخاصة كمبرمج من الإعدادات للظهور هنا.',
+        emptyInbox: 'لا توجد رسائل في البريد حالياً.',
+        clearAll: 'إظهار الكل',
+        backHome: 'العودة للصفحة الرئيسية',
+        profileViewBadge: 'صفحة العرض',
+        settingsHeader: 'الإعدادات والحساب',
+        stabProfile: 'بياناتي',
+        stabMyDev: 'ملف المبرمج',
+        stabStats: 'إحصائياتي',
+        stabMail: 'البريد',
+        stabSaved: 'المحفوظات',
+        setPhotoLabel: 'صورة الحساب',
+        changePhoto: 'تغيير الصورة',
+        setNameLabel: 'الاسم',
+        setPhoneLabel: 'رقم الهاتف',
+        setEmailLabel: 'البريد الإلكتروني',
+        setCountryLabel: 'الدولة',
+        setCityLabel: 'المدينة',
+        setCountryPh: 'أدخل دولتك',
+        setCityPh: 'أدخل مدينتك',
+        saveChanges: 'حفظ التعديلات',
+        myDevPromptTitle: 'أنشئ صفحتك كمبرمج على Pick Up',
+        myDevPromptSub: 'أضف تخصصك ومهاراتك وشهاداتك ليتمكن العملاء من العثور عليك والتواصل معك مباشرة.',
+        createMyPage: 'إنشاء صفحتي الخاصة',
+        editMyPage: '✏️ تعديل صفحتي',
+        previewFullPage: '👁️ معاينة الصفحة الكاملة',
+        cancel: 'إلغاء',
+        devFormAge: 'السن',
+        devFormAgePh: 'مثال: 27',
+        devFormCat: 'القسم / النظام',
+        devFormRole: 'المسمى الوظيفي',
+        devFormRolePh: 'مثال: مطور تطبيقات ويب Full-Stack',
+        devFormCustomCat: 'اكتب اسم القسم الخاص بك',
+        devFormCustomCatPh: 'مثال: تطوير الألعاب أو برمجة أنظمة ERP أو الأمن السحابي',
+        devFormSkills: 'المهارات (افصل بينها بفاصلة)',
+        devFormSkillsPh: 'مثال: React, Node.js, TypeScript, Tailwind',
+        devFormDesc: 'وصف التخصص',
+        devFormDescPh: 'مثال: أبني منصات ويب سريعة ومتاجر إلكترونية متكاملة بخبرة 5 سنوات...',
+        devFormPhoto: 'الصورة الشخصية',
+        devFormCerts: 'إضافة صور شهادات (بحد أقصى 4)',
+        certLimitNote: 'وصلت للحد الأقصى (4 شهادات) — يمكنك حذف شهادة لتعديلها.',
+        publishPage: 'رفع الصفحة',
+        savePageEdits: 'حفظ تعديلات الصفحة',
+        statsTitle: 'إحصائيات النشاط الشهري',
+        statsSub: 'مستوى التفاعل والإنجاز اليومي خلال الشهر',
+        logout: 'تسجيل الخروج',
+        authSignupTitle: 'إنشاء حساب جديد في Pick Up',
+        authLoginTitle: 'تسجيل الدخول إلى Pick Up',
+        authHeaderSub: 'سجل الدخول أولاً للوصول إلى جميع المبرمجين وخدمات المنصة',
+        tabSignup: 'حساب جديد',
+        tabLogin: 'تسجيل الدخول',
+        authName: 'اسم الشخص بالكامل',
+        authNamePh: 'مثال: أحمد محمد علي',
+        authEmail: 'البريد الإلكتروني',
+        authPhone: 'رقم الهاتف',
+        authCountryPh: 'اختر دولتك من دول الشرق الأوسط...',
+        authPass: 'كلمة المرور',
+        authPassPh: '8 أحرف على الأقل (كبيرة، صغيرة، أرقام ورموز)',
+        authConfirm: 'تأكيد كلمة المرور',
+        authConfirmPh: 'أعد كتابة كلمة المرور',
+        robotTitle: 'أنا لست برنامج روبوت',
+        robotSubDefault: 'اضغط للتحقق الأمني قبل المتابعة',
+        robotSubOk: 'تم التحقق بنجاح!',
+        robotSubErr: 'اختر إيموجي 🤩 للمتابعة',
+        robotBrand: 'حماية Pick Up',
+        robotChallenge: 'تحقق سريع: اختر إيموجي 🤩 لإثبات أنك إنسان:',
+        authSubmitSignup: 'إنشاء الحساب والدخول',
+        authSubmitLogin: 'دخول الآن',
+        countryModalTitleFilter: 'اختر الدولة للبحث',
+        countryModalTitleSignup: 'اختر دولتك',
+        countryModalSub: 'دول الشرق الأوسط مرتبة أبجدياً',
+        countrySearchPh: 'ابحث عن اسم الدولة...',
+        recommended: 'الموصى بها',
+        yourCountry: 'دولتك',
+        allCountriesList: 'جميع الدول',
+        noCountryMatch: 'لا توجد دولة مطابقة لبحثك.',
+        commentsTitle: 'التعليقات',
+        commentAuthor: 'التعليق باسم:',
+        commentStar: 'تقييمك:',
+        commentEmoji: 'تعبيرك:',
+        commentInputPh: 'اكتب تعليقك هنا...',
+        commentPost: 'نشر',
+        noComments: 'لا توجد تعليقات بعد.',
+        monthlyRatingCard: 'التقييم الشهري:',
+        phoneCard: 'رقم التواصل:',
+        reactCard: 'تفاعل:',
+        viewProfileBtn: 'صفحة المبرمج',
+        commentsBtn: 'التعليقات',
+        waBtn: 'واتساب',
+        callBtn: 'اتصال',
+        yrs: 'سنة',
+        specialtyPrefix: 'التخصص:',
+        regPhoneTitle: 'رقم الهاتف المسجل للتواصل:',
+        last3MonthsTitle: 'التقييم الشهري (آخر 3 شهور):',
+        techSkillsTitle: 'المهارات التقنية',
+        certsTitle: 'الشهادات الموثقة',
+        noCerts: 'لم يتم إضافة شهادات بعد.',
+        uploadedCertsCount: 'الشهادات المرفوعة:',
+        unreadMsgs: 'الرسائل غير المقروءة:',
+        markAllRead: 'تمييز الكل كمقروء ✓',
+        markOneRead: 'تمييز كمقروء ✓',
+        readDone: '✓ مقروءة',
+        noMsgs: 'لا توجد رسائل في البريد.',
+        emptySaved: 'قائمة المحفوظات فارغة. اضغط على + لحفظ أي مبرمج.',
+        viewSavedProf: 'صفحته',
+        removeSaved: 'إزالة',
+        justNow: 'الآن',
+        passMatchOk: '✔ كلمتا المرور متطابقتان',
+        passMatchNo: '✖ كلمتا المرور غير متطابقتين',
+        passStrengthPrefix: 'قوة كلمة المرور:',
+        passStrengthLevels: ['ضعيفة جداً', 'متوسطة — أضف أرقاماً وحروفاً كبيرة', 'قوية', 'ممتازة ومحمية'],
+        errAge: 'يرجى إدخال عمر صحيح بين 16 و 80 سنة.',
+        errCustomCat: 'يرجى كتابة اسم القسم الخاص بك.',
+        errDevFields: 'يرجى استكمال جميع الحقول المطلوبة.',
+        errEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+        errName: 'يرجى إدخال اسم الشخص بالكامل.',
+        errPhone: 'يرجى إدخال رقم هاتف صحيح.',
+        errCountry: 'يرجى اختيار دولتك من قائمة دول الشرق الأوسط.',
+        errPassPolicy: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على حروف وأرقام.',
+        errPassConfirm: 'كلمة المرور وتأكيد كلمة المرور غير متطابقتين.',
+        errRobot: 'يرجى إتمام تحقق "أنا لست برنامج روبوت" أولاً.',
+        errPassRequired: 'يرجى إدخال كلمة المرور.',
+        errNoAccount: 'لا يوجد حساب مسجل بهذا البريد الإلكتروني. قم بإنشاء حساب جديد أولاً.',
+        errWrongPass: 'كلمة المرور غير صحيحة.',
+        errLocked: 'تم تجاوز عدد المحاولات المسموح. تم قفل الدخول 30 ثانية للحماية.'
+      },
+      en: {
+        navSubtitle: 'Connecting Developers & Projects',
+        langToggle: 'عربي',
+        allCountries: 'All Countries',
+        howTitle: 'How Does Pick Up Work?',
+        howSub: '3 simple steps to reach the right developer',
+        step1Title: 'Choose Specialty & Country',
+        step1Desc: 'Select the required system and country from above to view available developers.',
+        step2Title: 'Review Profile & Rating',
+        step2Desc: 'Open the developer profile to check verified certificates and 3-month ratings.',
+        step3Title: 'Connect Directly',
+        step3Desc: 'Save any developer with + or contact them instantly via WhatsApp or phone.',
+        catSectionTitle: 'Systems & Specialties',
+        gradeFilterLabel: 'Monthly Rating:',
+        all: 'All',
+        resultsCountLabel: 'Developers:',
+        monthLabel: 'Month:',
+        emptyTitle: 'No matching developers found',
+        emptySub: 'Try selecting a different country or specialty.',
+        emptyNoDevsTitle: 'No developers published yet',
+        emptyNoDevsSub: 'Create your own developer page from Settings to appear here.',
+        emptyInbox: 'No messages in your inbox yet.',
+        clearAll: 'Show All',
+        backHome: 'Back to Home',
+        profileViewBadge: 'Profile View',
+        settingsHeader: 'Account & Settings',
+        stabProfile: 'My Info',
+        stabMyDev: 'Developer Profile',
+        stabStats: 'My Stats',
+        stabMail: 'Inbox',
+        stabSaved: 'Saved',
+        setPhotoLabel: 'Account Photo',
+        changePhoto: 'Change Photo',
+        setNameLabel: 'Name',
+        setPhoneLabel: 'Phone Number',
+        setEmailLabel: 'Email Address',
+        setCountryLabel: 'Country',
+        setCityLabel: 'City',
+        setCountryPh: 'Enter your country',
+        setCityPh: 'Enter your city',
+        saveChanges: 'Save Changes',
+        myDevPromptTitle: 'Create Your Developer Page on Pick Up',
+        myDevPromptSub: 'Add your specialty, skills, and certificates so clients can discover and contact you directly.',
+        createMyPage: 'Create My Page',
+        editMyPage: '✏️ Edit My Page',
+        previewFullPage: '👁️ Preview Full Page',
+        cancel: 'Cancel',
+        devFormAge: 'Age',
+        devFormAgePh: 'e.g. 27',
+        devFormCat: 'Category / System',
+        devFormRole: 'Job Title',
+        devFormRolePh: 'e.g. Full-Stack Web Developer',
+        devFormCustomCat: 'Enter Your Custom Category',
+        devFormCustomCatPh: 'e.g. Game Development, ERP Systems, or Cloud Security',
+        devFormSkills: 'Skills (comma separated)',
+        devFormSkillsPh: 'e.g. React, Node.js, TypeScript, Tailwind',
+        devFormDesc: 'Specialty Description',
+        devFormDescPh: 'e.g. I build fast web platforms and full e-commerce stores with 5 years of experience...',
+        devFormPhoto: 'Profile Photo',
+        devFormCerts: 'Upload Certificates (Max 4)',
+        certLimitNote: 'Maximum limit reached (4 certificates) — remove one to replace it.',
+        publishPage: 'Publish Page',
+        savePageEdits: 'Save Page Changes',
+        statsTitle: 'Monthly Activity Statistics',
+        statsSub: 'Daily engagement and completion level across the month',
+        logout: 'Log Out',
+        authSignupTitle: 'Create a New Pick Up Account',
+        authLoginTitle: 'Sign In to Pick Up',
+        authHeaderSub: 'Sign in first to access all developers and platform features',
+        tabSignup: 'Sign Up',
+        tabLogin: 'Sign In',
+        authName: 'Full Name',
+        authNamePh: 'e.g. Ahmed Mohamed Ali',
+        authEmail: 'Email Address',
+        authPhone: 'Phone Number',
+        authCountryPh: 'Select your country in the Middle East...',
+        authPass: 'Password',
+        authPassPh: 'At least 8 chars (uppercase, lowercase, numbers)',
+        authConfirm: 'Confirm Password',
+        authConfirmPh: 'Re-enter your password',
+        robotTitle: 'I am not a robot',
+        robotSubDefault: 'Click to complete security check before continuing',
+        robotSubOk: 'Verified successfully!',
+        robotSubErr: 'Pick the 🤩 emoji to continue',
+        robotBrand: 'Pick Up Shield',
+        robotChallenge: 'Quick check: select the 🤩 emoji to prove you are human:',
+        authSubmitSignup: 'Create Account & Enter',
+        authSubmitLogin: 'Sign In Now',
+        countryModalTitleFilter: 'Filter by Country',
+        countryModalTitleSignup: 'Select Your Country',
+        countryModalSub: 'Middle East countries sorted alphabetically',
+        countrySearchPh: 'Search country name...',
+        recommended: 'Recommended',
+        yourCountry: 'Your Country',
+        allCountriesList: 'All Countries',
+        noCountryMatch: 'No matching country found.',
+        commentsTitle: 'Comments',
+        commentAuthor: 'Commenting as:',
+        commentStar: 'Your Rating:',
+        commentEmoji: 'Reaction:',
+        commentInputPh: 'Write your comment here...',
+        commentPost: 'Post',
+        noComments: 'No comments yet.',
+        monthlyRatingCard: 'Monthly Rating:',
+        phoneCard: 'Contact Phone:',
+        reactCard: 'React:',
+        viewProfileBtn: 'View Profile',
+        commentsBtn: 'Comments',
+        waBtn: 'WhatsApp',
+        callBtn: 'Call',
+        yrs: 'yrs',
+        specialtyPrefix: 'Specialty:',
+        regPhoneTitle: 'Registered Contact Phone:',
+        last3MonthsTitle: 'Monthly Rating (Last 3 Months):',
+        techSkillsTitle: 'Technical Skills',
+        certsTitle: 'Verified Certificates',
+        noCerts: 'No certificates added yet.',
+        uploadedCertsCount: 'Uploaded Certificates:',
+        unreadMsgs: 'Unread messages:',
+        markAllRead: 'Mark all as read ✓',
+        markOneRead: 'Mark as read ✓',
+        readDone: '✓ Read',
+        noMsgs: 'Your inbox is empty.',
+        emptySaved: 'Your saved list is empty. Click + to save any developer.',
+        viewSavedProf: 'View',
+        removeSaved: 'Remove',
+        justNow: 'Just now',
+        passMatchOk: '✔ Passwords match',
+        passMatchNo: '✖ Passwords do not match',
+        passStrengthPrefix: 'Password strength:',
+        passStrengthLevels: ['Very Weak', 'Fair — add numbers & uppercase letters', 'Strong', 'Excellent & Protected'],
+        errAge: 'Please enter a valid age between 16 and 80.',
+        errCustomCat: 'Please enter your custom category name.',
+        errDevFields: 'Please fill in all required fields.',
+        errEmail: 'Please enter a valid email address.',
+        errName: 'Please enter your full name.',
+        errPhone: 'Please enter a valid phone number.',
+        errCountry: 'Please select your country from the Middle East list.',
+        errPassPolicy: 'Password must be at least 8 characters and include letters and numbers.',
+        errPassConfirm: 'Password and confirmation do not match.',
+        errRobot: 'Please complete the "I am not a robot" verification first.',
+        errPassRequired: 'Please enter your password.',
+        errNoAccount: 'No account found with this email. Please sign up first.',
+        errWrongPass: 'Incorrect password.',
+        errLocked: 'Too many failed attempts. Login locked for 30 seconds.'
+      }
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+    }
+
+    function getCountryLabel(arCountry) {
+      if (state.lang === 'en') return COUNTRY_EN[arCountry] || arCountry;
+      return arCountry;
+    }
+
+    function getDevText(dev, field) {
+      if (state.lang === 'en' && PROGRAMMERS_EN[dev.id] && PROGRAMMERS_EN[dev.id][field]) {
+        return PROGRAMMERS_EN[dev.id][field];
+      }
+      return dev[field];
+    }
+
+    function getCommentText(devId, idx, c) {
+      if (state.lang === 'en' && PROGRAMMERS_EN[devId] && PROGRAMMERS_EN[devId].comments[idx]) {
+        return PROGRAMMERS_EN[devId].comments[idx];
+      }
+      return c;
+    }
+
+
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل', emoji: '💠' },
+      { id: 'web', label: 'مواقع الويب', emoji: '🧭' },
+      { id: 'security', label: 'أنظمة الأمان', emoji: '🔐' },
+      { id: 'ai', label: 'الذكاء الاصطناعي', emoji: '🧬' },
+      { id: 'mobile', label: 'تطبيقات الموبايل', emoji: '📲' },
+      { id: 'uiux', label: 'تصميم الواجهات', emoji: '🪄' },
+      { id: 'cloud', label: 'السحابة والبيانات', emoji: '🛰️' }
+    ];
+
+    function computeMonthlyGrade(completedProjects) {
+      if (completedProjects >= 25) return 'A';
+      if (completedProjects >= 12) return 'B';
+      if (completedProjects >= 5) return 'C';
+      return 'D';
+    }
+
+    // Monthly Activity Statistics per month (4 colors: A=#2563eb, B=#16a34a, C=#fde047, D=#f97316)
+    const MONTHLY_ACTIVITY_STATS = {
+      dec: [
+        { day: 'السبت', score: 0, grade: 'D' },
+        { day: 'الأحد', score: 0, grade: 'D' },
+        { day: 'الاثنين', score: 0, grade: 'D' },
+        { day: 'الثلاثاء', score: 0, grade: 'D' },
+        { day: 'الأربعاء', score: 0, grade: 'D' },
+        { day: 'الخميس', score: 0, grade: 'D' },
+        { day: 'الجمعة', score: 0, grade: 'D' }
+      ],
+      nov: [
+        { day: 'السبت', score: 0, grade: 'D' },
+        { day: 'الأحد', score: 0, grade: 'D' },
+        { day: 'الاثنين', score: 0, grade: 'D' },
+        { day: 'الثلاثاء', score: 0, grade: 'D' },
+        { day: 'الأربعاء', score: 0, grade: 'D' },
+        { day: 'الخميس', score: 0, grade: 'D' },
+        { day: 'الجمعة', score: 0, grade: 'D' }
+      ],
+      oct: [
+        { day: 'السبت', score: 0, grade: 'D' },
+        { day: 'الأحد', score: 0, grade: 'D' },
+        { day: 'الاثنين', score: 0, grade: 'D' },
+        { day: 'الثلاثاء', score: 0, grade: 'D' },
+        { day: 'الأربعاء', score: 0, grade: 'D' },
+        { day: 'الخميس', score: 0, grade: 'D' },
+        { day: 'الجمعة', score: 0, grade: 'D' }
+      ],
+      sep: [
+        { day: 'السبت', score: 0, grade: 'D' },
+        { day: 'الأحد', score: 0, grade: 'D' },
+        { day: 'الاثنين', score: 0, grade: 'D' },
+        { day: 'الثلاثاء', score: 0, grade: 'D' },
+        { day: 'الأربعاء', score: 0, grade: 'D' },
+        { day: 'الخميس', score: 0, grade: 'D' },
+        { day: 'الجمعة', score: 0, grade: 'D' }
+      ]
+    };
+
+    const GRADE_BAR_COLORS = {
+      A: '#2563eb',
+      B: '#16a34a',
+      C: '#fde047',
+      D: '#f97316'
+    };
+
+    const PROGRAMMERS = [];
+
+    const state = {
+      lang: 'ar',
+      selectedCategory: 'all',
+      selectedCountry: 'all',
+      selectedGrade: 'all',
+      selectedMonth: 'dec',
+      lastPlatformScrollY: 0,
+      savedIds: new Set(),
+      currentUser: null,
+      myProgrammerId: null,
+      draftPhoto: null,
+      draftCerts: [],
+      inboxMessages: [],
+      authMode: 'signup',
+      robotVerified: false,
+      activeCommentsDevId: null,
+      selectedCommentEmoji: '🤩',
+      selectedStarRating: 5,
+      userSingleReaction: {}
+    };
+
+    // --- SUPABASE LIVE BACKEND CONFIG ---
+    const SUPABASE_URL = 'https://sqlxqbgbwcixlpvmikck.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_8U2eKAkP-Ea7rLwNOLwmGg_kIoaVioN';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function uploadToBucket(bucket, file, folder) {
+      const ext = (file.name.split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await sb.storage.from(bucket).upload(path, file, { upsert: true });
+      if (error) throw error;
+      const { data } = sb.storage.from(bucket).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    async function syncFromSupabase() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session || !session.user) {
+        state.currentUser = null;
+        state.myProgrammerId = null;
+        state.savedIds = new Set();
+        state.userSingleReaction = {};
+        state.inboxMessages = [];
+        return false;
+      }
+
+      const authUser = session.user;
+      let { data: profile } = await sb.from('profiles').select('*').eq('id', authUser.id).maybeSingle();
+      if (!profile) {
+        const meta = authUser.user_metadata || {};
+        const fallbackName = meta.name || (authUser.email || 'User').split('@')[0];
+        const newProf = {
+          id: authUser.id,
+          name: fallbackName,
+          email: authUser.email,
+          phone: meta.phone || '',
+          country: meta.country || 'مصر',
+          city: '',
+          photo_url: makeAvatarUri(fallbackName.slice(0, 2), '#4f46e5', '#7c3aed')
+        };
+        await sb.from('profiles').upsert(newProf);
+        profile = newProf;
+      }
+
+      state.currentUser = {
+        id: profile.id,
+        name: profile.name,
+        email: profile.email,
+        phone: profile.phone,
+        country: profile.country,
+        city: profile.city || '',
+        photo: profile.photo_url || makeAvatarUri(profile.name.slice(0, 2), '#4f46e5', '#7c3aed')
+      };
+
+      const [devsRes, commentsRes, reactsRes, savedRes, inboxRes] = await Promise.all([
+        sb.from('programmers').select('*, profiles(name, phone, photo_url)').order('id', { ascending: false }),
+        sb.from('comments').select('*').order('id', { ascending: false }),
+        sb.from('reactions').select('*'),
+        sb.from('saved_programmers').select('programmer_id').eq('user_id', authUser.id),
+        sb.from('inbox_messages').select('*').eq('user_id', authUser.id).order('id', { ascending: false })
+      ]);
+
+      const commentsByDev = {};
+      for (const c of (commentsRes.data || [])) {
+        if (!commentsByDev[c.programmer_id]) commentsByDev[c.programmer_id] = [];
+        commentsByDev[c.programmer_id].push({
+          id: c.id,
+          author: c.author_name,
+          rating: c.rating,
+          emoji: c.emoji,
+          text: c.text,
+          date: c.created_at ? new Date(c.created_at).toLocaleDateString('ar-EG') : t('justNow')
+        });
+      }
+
+      const reactsByDev = {};
+      const myReacts = {};
+      for (const r of (reactsRes.data || [])) {
+        if (!reactsByDev[r.programmer_id]) reactsByDev[r.programmer_id] = { '🤩': 0, '😐': 0, '😡': 0 };
+        reactsByDev[r.programmer_id][r.emoji] = (reactsByDev[r.programmer_id][r.emoji] || 0) + 1;
+        if (r.user_id === authUser.id) myReacts[r.programmer_id] = r.emoji;
+      }
+
+      PROGRAMMERS.length = 0;
+      state.myProgrammerId = null;
+      for (const p of (devsRes.data || [])) {
+        if (p.user_id === authUser.id) state.myProgrammerId = p.id;
+        const devComments = commentsByDev[p.id] || [];
+        const avgRating = devComments.length
+          ? Number((devComments.reduce((acc, x) => acc + x.rating, 0) / devComments.length).toFixed(1))
+          : Number(p.rating || 5.0);
+        const prof = p.profiles || {};
+        PROGRAMMERS.push({
+          id: p.id,
+          userId: p.user_id,
+          name: prof.name || 'مبرمج',
+          age: p.age,
+          role: p.role,
+          category: p.category,
+          customCategory: p.custom_category || '',
+          country: p.country,
+          city: p.city,
+          phone: prof.phone || '',
+          rating: avgRating,
+          completedProjects: p.completed_projects || 0,
+          monthlyGrades: { dec: p.grade_dec || 'D', nov: p.grade_nov || 'D', oct: p.grade_oct || 'D' },
+          photo: prof.photo_url || makeAvatarUri((prof.name || 'PU').slice(0, 2), '#4f46e5', '#7c3aed'),
+          specialtyDesc: p.specialty_desc,
+          skills: p.skills || [],
+          certificates: p.certificates || [],
+          reactions: reactsByDev[p.id] || { '🤩': 0, '😐': 0, '😡': 0 },
+          comments: devComments
+        });
+      }
+
+      state.savedIds = new Set((savedRes.data || []).map(x => x.programmer_id));
+      state.userSingleReaction = myReacts;
+      state.inboxMessages = (inboxRes.data || []).map(m => ({
+        id: m.id,
+        title: m.title,
+        body: m.body,
+        unread: Boolean(m.unread),
+        date: m.created_at ? new Date(m.created_at).toLocaleDateString('ar-EG') : t('justNow')
+      }));
+
+      return true;
+    }
+
+
+    const platformView = document.getElementById('platformView');
+    const programmerProfileView = document.getElementById('programmerProfileView');
+    const settingsView = document.getElementById('settingsView');
+    const authView = document.getElementById('authView');
+
+    const categoryPills = document.getElementById('categoryPills');
+    const programmersGrid = document.getElementById('programmersGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+    const activeFilterSummary = document.getElementById('activeFilterSummary');
+    const monthSelect = document.getElementById('monthSelect');
+    const authUserArea = document.getElementById('authUserArea');
+
+    const countryDropdownWrap = document.getElementById('countryDropdownWrap');
+    const countryMenuBtn = document.getElementById('countryMenuBtn');
+    const countryBtnLabel = document.getElementById('countryBtnLabel');
+    const countryPickerModal = document.getElementById('countryPickerModal');
+    const countrySearchInput = document.getElementById('countrySearchInput');
+    const countryModalList = document.getElementById('countryModalList');
+    const countryModalTitle = document.getElementById('countryModalTitle');
+    let countryPickerMode = 'filter'; // 'filter' | 'signup'
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function triggerViewAnim(el) {
+      el.classList.remove('view-enter', 'card-enter');
+      void el.offsetWidth;
+      el.classList.add('view-enter');
+    }
+
+    function hideAllMainViews() {
+      if (!platformView.classList.contains('hidden')) {
+        state.lastPlatformScrollY = window.scrollY || 0;
+      }
+      platformView.classList.add('hidden');
+      programmerProfileView.classList.add('hidden');
+      settingsView.classList.add('hidden');
+      authView.classList.add('hidden');
+    }
+
+    function showPlatformView(resetScroll = false) {
+      if (!state.currentUser) {
+        showAuthView();
+        return;
+      }
+      hideAllMainViews();
+      platformView.classList.remove('hidden');
+      triggerViewAnim(platformView);
+      if (resetScroll === true) {
+        state.lastPlatformScrollY = 0;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: state.lastPlatformScrollY || 0, behavior: 'instant' });
+      }
+    }
+
+    function syncBodyScrollLock() {
+      const commentsOpen = !document.getElementById('commentsModal').classList.contains('hidden');
+      const countryOpen = !countryPickerModal.classList.contains('hidden');
+      document.body.style.overflow = (commentsOpen || countryOpen) ? 'hidden' : '';
+    }
+
+    function renderCountryModalList(query = '') {
+      const q = query.trim().toLowerCase();
+      const allCountries = Array.from(new Set([...COUNTRIES_LIST, ...PROGRAMMERS.map(p => p.country)]))
+        .sort((a, b) => getCountryLabel(a).localeCompare(getCountryLabel(b), state.lang));
+      const filtered = q ? allCountries.filter(c => c.toLowerCase().includes(q) || getCountryLabel(c).toLowerCase().includes(q)) : allCountries;
+      const userCountry = state.currentUser && state.currentUser.country ? state.currentUser.country : null;
+      const currentVal = countryPickerMode === 'signup'
+        ? document.getElementById('authCountryInput').value
+        : state.selectedCountry;
+
+      let htmlParts = '';
+
+      if (countryPickerMode === 'filter' && !q) {
+        htmlParts += `
+          <button type="button" data-pick-country="all" class="country-modal-opt w-full text-right px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between transition ${currentVal === 'all' ? 'bg-teal-50 text-teal-900 border border-teal-300' : 'hover:bg-slate-100 text-black'}">
+            <span>🌍 ${t('allCountries')}</span>
+            ${currentVal === 'all' ? '<span class="text-teal-700 font-black">✓</span>' : ''}
+          </button>
+        `;
+
+        if (userCountry) {
+          htmlParts += `
+            <div class="pt-2 pb-1 px-1 text-[11px] font-black text-violet-700">${t('recommended')}</div>
+            <button type="button" data-pick-country="${userCountry}" class="country-modal-opt w-full text-right px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between border transition ${currentVal === userCountry ? 'bg-violet-100 border-violet-400 text-violet-950' : 'bg-violet-50/70 border-violet-200 text-black hover:bg-violet-100'}">
+              <span class="flex items-center gap-2">
+                <span>${COUNTRY_FLAGS[userCountry] || '🌍'} ${getCountryLabel(userCountry)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-black">${t('yourCountry')}</span>
+              </span>
+              ${currentVal === userCountry ? '<span class="text-violet-700 font-black">✓</span>' : ''}
+            </button>
+          `;
+        }
+        htmlParts += `<div class="pt-2.5 pb-1 px-1 text-[11px] font-black text-slate-500">${t('allCountriesList')}</div>`;
+      }
+
+      if (filtered.length === 0) {
+        htmlParts += `<p class="text-center py-8 text-xs font-bold text-slate-500">${t('noCountryMatch')}</p>`;
+      } else {
+        htmlParts += filtered.map(c => {
+          const active = currentVal === c;
+          return `
+            <button type="button" data-pick-country="${c}" class="country-modal-opt w-full text-right px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition ${active ? 'bg-teal-50 text-teal-900 border border-teal-300' : 'hover:bg-slate-100 text-black'}">
+              <span>${COUNTRY_FLAGS[c] || '🌍'} ${getCountryLabel(c)}</span>
+              ${active ? '<span class="text-teal-700 font-black">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      countryModalList.innerHTML = htmlParts;
+      countryModalList.querySelectorAll('.country-modal-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.pickCountry;
+          if (countryPickerMode === 'signup') {
+            document.getElementById('authCountryInput').value = chosen;
+            const lbl = document.getElementById('authCountryLabel');
+            lbl.textContent = `${COUNTRY_FLAGS[chosen] || '🌍'} ${getCountryLabel(chosen)}`;
+            lbl.className = 'text-black font-extrabold';
+          } else {
+            state.selectedCountry = chosen;
+            countryBtnLabel.textContent = chosen === 'all' ? t('allCountries') : `${COUNTRY_FLAGS[chosen] || '🌍'} ${getCountryLabel(chosen)}`;
+            renderProgrammers();
+          }
+          closeCountryModal();
+        });
+      });
+    }
+
+    function openCountryModal(mode = 'filter') {
+      countryPickerMode = mode;
+      countryModalTitle.textContent = mode === 'signup' ? t('countryModalTitleSignup') : t('countryModalTitleFilter');
+      countrySearchInput.value = '';
+      renderCountryModalList('');
+      countryPickerModal.classList.remove('hidden');
+      syncBodyScrollLock();
+      setTimeout(() => countrySearchInput.focus(), 60);
+    }
+
+    function closeCountryModal() {
+      countryPickerModal.classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    function renderCountryDropdown() {
+      countryBtnLabel.textContent = state.selectedCountry === 'all'
+        ? t('allCountries')
+        : `${COUNTRY_FLAGS[state.selectedCountry] || '🌍'} ${getCountryLabel(state.selectedCountry)}`;
+    }
+
+    countryMenuBtn.addEventListener('click', () => openCountryModal('filter'));
+    document.getElementById('closeCountryModalBtn').addEventListener('click', closeCountryModal);
+    countryPickerModal.addEventListener('click', (e) => {
+      if (e.target === countryPickerModal) closeCountryModal();
+    });
+    countrySearchInput.addEventListener('input', (e) => renderCountryModalList(e.target.value));
+    document.getElementById('authCountryBtn').addEventListener('click', () => openCountryModal('signup'));
+
+    document.addEventListener('click', (e) => {
+      if (!devCatDropdownWrap.contains(e.target)) {
+        devCatMenuList.classList.add('hidden');
+        devCatChevron.classList.remove('rotate-180');
+      }
+    });
+
+    // Navbar: Hidden controls when logged out; Black Settings Gear when logged in
+    function renderNavbarAuth() {
+      const unreadCount = state.inboxMessages.filter(m => m.unread).length;
+      if (state.currentUser) {
+        countryDropdownWrap.classList.remove('hidden');
+        authUserArea.innerHTML = `
+          <button id="openSettingsBtn" type="button" aria-label="${t('settingsHeader')}"
+            class="gear-btn relative px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl flex items-center gap-1 sm:gap-2 text-black font-extrabold text-xs sm:text-sm shadow-sm shrink-0">
+            <img src="${state.currentUser.photo}" alt="${escapeHTML(state.currentUser.name)}" class="w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg object-cover border border-slate-300 shrink-0" />
+            <span class="hidden sm:inline whitespace-nowrap text-black">${escapeHTML(state.currentUser.name)}</span>
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-black shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            ${unreadCount > 0 ? `<span class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow">${unreadCount}</span>` : ''}
+          </button>
+        `;
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsPage);
+      } else {
+        countryDropdownWrap.classList.add('hidden');
+        authUserArea.innerHTML = '';
+      }
+    }
+
+    function renderCategoryPills() {
+      const catColors = {
+        all: 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white border-transparent shadow-md',
+        web: 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white border-transparent shadow-md',
+        security: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-transparent shadow-md',
+        ai: 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white border-transparent shadow-md',
+        mobile: 'bg-gradient-to-r from-sky-600 to-blue-600 text-white border-transparent shadow-md',
+        uiux: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white border-transparent shadow-md',
+        cloud: 'bg-gradient-to-r from-indigo-600 to-slate-700 text-white border-transparent shadow-md'
+      };
+      const catSoftColors = {
+        all: 'bg-violet-50/80 border-violet-200 text-violet-900 hover:bg-violet-100 hover:border-violet-400',
+        web: 'bg-blue-50/80 border-blue-200 text-blue-900 hover:bg-blue-100 hover:border-blue-400',
+        security: 'bg-emerald-50/80 border-emerald-200 text-emerald-900 hover:bg-emerald-100 hover:border-emerald-400',
+        ai: 'bg-purple-50/80 border-purple-200 text-purple-900 hover:bg-purple-100 hover:border-purple-400',
+        mobile: 'bg-sky-50/80 border-sky-200 text-sky-900 hover:bg-sky-100 hover:border-sky-400',
+        uiux: 'bg-rose-50/80 border-rose-200 text-rose-900 hover:bg-rose-100 hover:border-rose-400',
+        cloud: 'bg-indigo-50/80 border-indigo-200 text-indigo-900 hover:bg-indigo-100 hover:border-indigo-400'
+      };
+      categoryPills.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `
+          <button data-cat="${cat.id}"
+            class="cat-pill border py-2 px-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
+              active ? catColors[cat.id] : catSoftColors[cat.id]
+            }">
+            <span class="text-sm">${cat.emoji}</span>
+            <span class="truncate">${state.lang === "en" ? CAT_EN[cat.id] : cat.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      categoryPills.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          renderCategoryPills();
+          renderProgrammers();
+        });
+      });
+    }
+
+    function getFilteredProgrammers() {
+      return PROGRAMMERS.filter(dev => {
+        if (state.selectedCategory !== 'all' && dev.category !== state.selectedCategory) return false;
+        if (state.selectedCountry !== 'all' && dev.country !== state.selectedCountry) return false;
+        const grade = dev.monthlyGrades[state.selectedMonth];
+        if (state.selectedGrade !== 'all' && grade !== state.selectedGrade) return false;
+        return true;
+      });
+    }
+
+    function renderProgrammers() {
+      const list = getFilteredProgrammers();
+      resultsCount.textContent = list.length;
+
+      const parts = [];
+      if (state.selectedCategory !== 'all') {
+        const c = CATEGORIES.find(x => x.id === state.selectedCategory);
+        if (c) parts.push(state.lang === 'en' ? CAT_EN[c.id] : c.label);
+      }
+      if (state.selectedCountry !== 'all') parts.push(getCountryLabel(state.selectedCountry));
+      if (state.selectedGrade !== 'all') parts.push(`${t('monthlyRatingCard')} ${state.selectedGrade}`);
+      activeFilterSummary.textContent = parts.length ? `(${parts.join(' • ')})` : '';
+
+      const clearAllBtnEl = document.getElementById('clearAllBtn');
+      const emptyTitleEl = document.getElementById('emptyTitle');
+      const emptySubEl = document.getElementById('emptySub');
+      if (list.length === 0) {
+        programmersGrid.innerHTML = '';
+        if (PROGRAMMERS.length === 0) {
+          emptyTitleEl.textContent = t('emptyNoDevsTitle');
+          emptySubEl.textContent = t('emptyNoDevsSub');
+          clearAllBtnEl.classList.add('hidden');
+        } else {
+          emptyTitleEl.textContent = t('emptyTitle');
+          emptySubEl.textContent = t('emptySub');
+          clearAllBtnEl.classList.remove('hidden');
+        }
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      programmersGrid.innerHTML = list.map((dev, idx) => {
+        const grade = dev.monthlyGrades[state.selectedMonth];
+        const isSaved = state.savedIds.has(dev.id);
+        const catObj = CATEGORIES.find(c => c.id === dev.category);
+        const flag = COUNTRY_FLAGS[dev.country] || '🌍';
+        const dName = getDevText(dev, 'name');
+        const dRole = getDevText(dev, 'role');
+        const dCity = getDevText(dev, 'city');
+        const dDesc = getDevText(dev, 'specialtyDesc');
+        const dCountry = getCountryLabel(dev.country);
+        const waDigits = dev.phone.replace(/[^0-9]/g, '');
+        const waText = encodeURIComponent(`مرحباً ${dev.name}، شاهدت ملفك على منصة Pick Up وأرغب في مناقشة مشروع (${catObj ? catObj.label : 'تقني'}).`);
+        const waUrl = `https://wa.me/${waDigits}?text=${waText}`;
+        const activeEmoji = state.userSingleReaction[dev.id] || null;
+
+        return `
+          <article class="dev-card card-enter rounded-3xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm" style="animation-delay: ${Math.min(idx * 40, 220)}ms">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div class="px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-black flex items-center gap-1 whitespace-nowrap">
+                  <span>${t('monthlyRatingCard')}</span>
+                  <span class="letter-${grade} text-sm font-black">${grade}</span>
+                </div>
+                <button data-save-id="${dev.id}" aria-label="حفظ المبرمج"
+                  class="save-dev-btn btn-plus-save w-8 h-8 rounded-xl border border-slate-300 bg-slate-50 flex items-center justify-center text-xl font-black leading-none ${isSaved ? 'text-red-600' : 'text-black'}">
+                  +
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <img src="${dev.photo}" alt="${dName}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-extrabold text-base text-black truncate">${dName}</h3>
+                    <span class="text-xs font-black text-black whitespace-nowrap flex items-center gap-1" id="card-rating-${dev.id}">
+                      <span class="text-amber-400">⭐</span> ${dev.rating.toFixed(1)}
+                    </span>
+                  </div>
+                  <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${dRole}</p>
+                  <p class="text-[11px] font-semibold text-slate-600 mt-0.5 whitespace-nowrap">${flag} ${dCountry} - ${dCity}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs font-extrabold text-black">
+                <span>${t('phoneCard')}</span>
+                <span dir="ltr">${dev.phone}</span>
+              </div>
+
+              <p class="text-xs text-slate-800 leading-relaxed line-clamp-2">${dDesc}</p>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${dev.skills.map(s => `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-black border border-slate-200 text-[11px] font-bold">${s}</span>`).join('')}
+              </div>
+
+              <!-- Single-choice Reaction Bar (No jump/bounce animation) -->
+              <div class="flex items-center gap-2 pt-0.5" data-react-group="${dev.id}">
+                <span class="text-[11px] font-bold text-black">${t('reactCard')}</span>
+                ${['🤩', '😐', '😡'].map(em => {
+                  const count = dev.reactions[em] || 0;
+                  const isActive = activeEmoji === em;
+                  return `
+                    <button data-dev-id="${dev.id}" data-emoji="${em}"
+                      class="react-emoji-btn btn-react-pu px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 border ${
+                        isActive ? 'bg-slate-200 border-black text-black' : 'bg-slate-50 border-slate-300 text-black hover:bg-slate-100'
+                      }">
+                      <span class="text-sm">${em}</span>
+                      <span class="react-count">${count}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <button data-profile-id="${dev.id}" class="open-profile-btn btn-profile-pu w-full py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+                <span>👤</span>
+                <span>${t("viewProfileBtn")}</span>
+              </button>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button data-comments-id="${dev.id}" class="open-comments-btn btn-comments-pu py-2 px-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap">
+                  <span>💭</span>
+                  <span>${t("commentsBtn")}</span>
+                </button>
+
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" data-wa-name="${dev.name}"
+                  class="wa-contact-btn btn-wa-pu py-2 px-1.5 rounded-xl text-xs font-extrabold text-white flex items-center justify-center gap-1 shadow-sm whitespace-nowrap">
+                  <span>${t("waBtn")}</span>
+                </a>
+
+                <a href="tel:${dev.phone}" data-call-name="${dev.name}"
+                  class="call-contact-btn btn-call-pu py-2 px-1.5 rounded-xl text-xs font-extrabold text-white flex items-center justify-center gap-1 shadow-sm whitespace-nowrap">
+                  <span>📞 اتصال</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      programmersGrid.querySelectorAll('.open-profile-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProgrammerProfilePage(Number(btn.dataset.profileId)));
+      });
+      programmersGrid.querySelectorAll('.open-comments-btn').forEach(btn => {
+        btn.addEventListener('click', () => openCommentsModal(Number(btn.dataset.commentsId)));
+      });
+
+      // + Save button (Supabase persisted)
+      programmersGrid.querySelectorAll('.save-dev-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.saveId);
+          if (!state.currentUser) return;
+          if (state.savedIds.has(id)) {
+            state.savedIds.delete(id);
+            btn.classList.remove('text-red-600');
+            btn.classList.add('text-black');
+            await sb.from('saved_programmers').delete().eq('user_id', state.currentUser.id).eq('programmer_id', id);
+          } else {
+            state.savedIds.add(id);
+            btn.classList.remove('text-black');
+            btn.classList.add('text-red-600');
+            await sb.from('saved_programmers').upsert({ user_id: state.currentUser.id, programmer_id: id });
+          }
+        });
+      });
+
+      // Single-choice Emoji Reaction (Supabase persisted)
+      programmersGrid.querySelectorAll('.react-emoji-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.devId);
+          const emoji = btn.dataset.emoji;
+          const dev = PROGRAMMERS.find(d => d.id === id);
+          if (!dev || !state.currentUser) return;
+
+          const prevEmoji = state.userSingleReaction[id];
+          const groupEl = programmersGrid.querySelector(`[data-react-group="${id}"]`);
+
+          if (prevEmoji === emoji) {
+            dev.reactions[emoji] = Math.max(0, (dev.reactions[emoji] || 0) - 1);
+            state.userSingleReaction[id] = null;
+            await sb.from('reactions').delete().eq('user_id', state.currentUser.id).eq('programmer_id', id);
+          } else {
+            if (prevEmoji) {
+              dev.reactions[prevEmoji] = Math.max(0, (dev.reactions[prevEmoji] || 0) - 1);
+            }
+            dev.reactions[emoji] = (dev.reactions[emoji] || 0) + 1;
+            state.userSingleReaction[id] = emoji;
+            await sb.from('reactions').upsert({ user_id: state.currentUser.id, programmer_id: id, emoji });
+          }
+
+          const newActive = state.userSingleReaction[id];
+          groupEl.querySelectorAll('.react-emoji-btn').forEach(b => {
+            const em = b.dataset.emoji;
+            const active = newActive === em;
+            b.className = `react-emoji-btn btn-react-pu px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 border ${
+              active ? 'bg-slate-200 border-black text-black' : 'bg-slate-50 border-slate-300 text-black hover:bg-slate-100'
+            }`;
+            b.querySelector('.react-count').textContent = dev.reactions[em] || 0;
+          });
+        });
+      });
+
+
+    }
+
+    // READ-ONLY PROGRAMMER PROFILE PAGE
+    let currentProfileDevId = null;
+    function openProgrammerProfilePage(devId) {
+      if (!state.currentUser) { showAuthView(); return; }
+      const dev = PROGRAMMERS.find(d => d.id === devId);
+      if (!dev) return;
+      currentProfileDevId = devId;
+      const dName = getDevText(dev, 'name');
+      const dRole = getDevText(dev, 'role');
+      const dCity = getDevText(dev, 'city');
+      const dDesc = getDevText(dev, 'specialtyDesc');
+      const dCountry = getCountryLabel(dev.country);
+      const flag = COUNTRY_FLAGS[dev.country] || '🌍';
+      const catObj = CATEGORIES.find(c => c.id === dev.category);
+      const waDigits = dev.phone.replace(/[^0-9]/g, '');
+      const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(`مرحباً ${dev.name}، اطلعت على صفحتك في Pick Up وأرغب في التعاقد معك.`)}`;
+
+      document.getElementById('programmerProfileContent').innerHTML = `
+        <div class="p-6 bg-gradient-to-br from-indigo-950 via-violet-900 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="${dev.photo}" alt="${dName}" class="w-20 h-20 rounded-2xl object-cover border-2 border-white/25 shrink-0" />
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 class="text-xl sm:text-2xl font-black">${dName}</h2>
+                <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-xs font-bold">${dev.age} ${t('yrs')}</span>
+              </div>
+              <p class="text-slate-200 text-xs sm:text-sm font-bold mt-1">${dRole}</p>
+              <p class="text-slate-300 text-xs mt-1">${flag} ${dCountry} - ${dCity} • التخصص: ${catObj ? catObj.label : ''}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-wa-pu px-4 py-2.5 rounded-xl text-xs font-extrabold text-white whitespace-nowrap">${t("waBtn")}</a>
+            <a href="tel:${dev.phone}" class="btn-call-pu px-4 py-2.5 rounded-xl text-xs font-extrabold text-white border border-white/20 whitespace-nowrap">📞 ${t("callBtn")}</a>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200">
+            <span class="text-xs font-extrabold text-black">رقم الهاتف المسجل للتواصل:</span>
+            <span class="text-sm font-black text-black" dir="ltr">📞 ${dev.phone}</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <h3 class="text-sm font-black text-black">${t('specialtyPrefix').replace(':','')}</h3>
+            <p class="text-xs sm:text-sm text-black leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-4">${dDesc}</p>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-black">المهارات</h3>
+            <div class="flex flex-wrap gap-2">
+              ${dev.skills.map(s => `<span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-black text-xs font-extrabold">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-black">التقييم الشهري (آخر 3 شهور)</h3>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs text-black font-bold mb-1">أكتوبر</div>
+                <span class="letter-${dev.monthlyGrades.oct} text-xl font-black">${dev.monthlyGrades.oct}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs text-black font-bold mb-1">نوفمبر</div>
+                <span class="letter-${dev.monthlyGrades.nov} text-xl font-black">${dev.monthlyGrades.nov}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-black">
+                <div class="text-xs text-black font-bold mb-1">ديسمبر (الحالي)</div>
+                <span class="letter-${dev.monthlyGrades.dec} text-xl font-black">${dev.monthlyGrades.dec}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-black">الشهادات المعتمدة</h3>
+            ${dev.certificates.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${dev.certificates.map(c => `
+                  <div class="rounded-2xl border border-amber-200 overflow-hidden bg-amber-50/40">
+                    <img src="${c.src}" alt="${c.title}" class="w-full h-40 object-cover" />
+                    <p class="p-2.5 text-xs font-bold text-black text-center">${c.title}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<p class="text-xs text-slate-600 font-bold">${t('noCerts')}</p>`}
+          </div>
+        </div>
+      `;
+
+      hideAllMainViews();
+      programmerProfileView.classList.remove('hidden');
+      triggerViewAnim(programmerProfileView);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.getElementById('backFromProfileBtn').addEventListener('click', () => showPlatformView(false));
+
+    // COMMENTS MODAL + RTL SWIPE/DRAG STAR RATING
+    const commentsModal = document.getElementById('commentsModal');
+    const commentsList = document.getElementById('commentsList');
+    const addCommentForm = document.getElementById('addCommentForm');
+    const interactiveStarBar = document.getElementById('interactiveStarBar');
+    const starValueLabel = document.getElementById('starValueLabel');
+
+    function renderInteractiveStars(val) {
+      state.selectedStarRating = val;
+      starValueLabel.textContent = `${val} / 5`;
+      interactiveStarBar.innerHTML = [1, 2, 3, 4, 5].map(n => {
+        const filled = n <= val;
+        return `
+          <svg data-star="${n}" class="w-6 h-6" viewBox="0 0 24 24"
+            fill="${filled ? '#facc15' : '#ffffff'}" stroke="#000000" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+          </svg>
+        `;
+      }).join('');
+    }
+
+    function updateStarFromPointerRTL(clientX) {
+      const rect = interactiveStarBar.getBoundingClientRect();
+      const relFromRight = Math.max(0, Math.min(rect.width, rect.right - clientX));
+      const rating = Math.max(1, Math.min(5, Math.ceil((relFromRight / rect.width) * 5)));
+      if (rating !== state.selectedStarRating) renderInteractiveStars(rating);
+    }
+
+    let isDraggingStars = false;
+    interactiveStarBar.addEventListener('pointerdown', (e) => {
+      isDraggingStars = true;
+      interactiveStarBar.setPointerCapture(e.pointerId);
+      updateStarFromPointerRTL(e.clientX);
+    });
+    interactiveStarBar.addEventListener('pointermove', (e) => { if (isDraggingStars) updateStarFromPointerRTL(e.clientX); });
+    interactiveStarBar.addEventListener('pointerup', () => { isDraggingStars = false; });
+    interactiveStarBar.addEventListener('touchstart', (e) => { if (e.touches[0]) updateStarFromPointerRTL(e.touches[0].clientX); }, { passive: true });
+    interactiveStarBar.addEventListener('touchmove', (e) => { if (e.touches[0]) updateStarFromPointerRTL(e.touches[0].clientX); }, { passive: true });
+
+    function openCommentsModal(devId) {
+      state.activeCommentsDevId = devId;
+      const dev = PROGRAMMERS.find(d => d.id === devId);
+      if (!dev) return;
+
+      document.getElementById('commentsModalTitle').textContent = `${t('commentsTitle')} — ${getDevText(dev, 'name')}`;
+      document.getElementById('commentsModalSubtitle').textContent = `⭐ ${dev.rating.toFixed(1)}`;
+      document.getElementById('commentLockedAuthor').textContent = state.currentUser ? state.currentUser.name : 'زائر';
+
+      renderInteractiveStars(5);
+      renderCommentsList(dev);
+      commentsModal.classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function renderCommentsList(dev) {
+      if (dev.comments.length === 0) {
+        commentsList.innerHTML = `<p class="text-center text-slate-600 text-xs py-8 font-bold">لا توجد تعليقات بعد.</p>`;
+        return;
+      }
+      commentsList.innerHTML = dev.comments.map(c => `
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-black text-xs font-black flex items-center justify-center shrink-0">${c.author.slice(0, 1)}</span>
+              <span class="font-extrabold text-xs text-black whitespace-nowrap truncate">${c.author}</span>
+              <span class="text-xs text-amber-400 whitespace-nowrap">${'★'.repeat(c.rating)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-sm">${c.emoji || '🤩'}</span>
+              <span class="text-[10px] text-slate-500 font-semibold whitespace-nowrap">${c.date}</span>
+            </div>
+          </div>
+          <p class="text-xs text-black leading-relaxed pr-9">${c.text}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.comment-emoji-pick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedCommentEmoji = btn.dataset.emoji;
+        document.querySelectorAll('.comment-emoji-pick').forEach(b => {
+          b.classList.remove('bg-slate-200', 'border-black');
+          b.classList.add('bg-slate-100', 'border-slate-300');
+        });
+        btn.classList.remove('bg-slate-100', 'border-slate-300');
+        btn.classList.add('bg-slate-200', 'border-black');
+      });
+    });
+
+    addCommentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dev = PROGRAMMERS.find(d => d.id === state.activeCommentsDevId);
+      if (!dev || !state.currentUser) return;
+      const author = state.currentUser.name;
+      const rating = state.selectedStarRating;
+      const text = document.getElementById('commentTextInput').value.trim();
+      if (!text) return;
+
+      const { error } = await sb.from('comments').insert({
+        programmer_id: dev.id,
+        author_id: state.currentUser.id,
+        author_name: author,
+        rating,
+        emoji: state.selectedCommentEmoji,
+        text
+      });
+      if (error) return;
+
+      dev.comments.unshift({ author, rating, emoji: state.selectedCommentEmoji, text, date: t('justNow') });
+      const avg = dev.comments.reduce((acc, c) => acc + c.rating, 0) / dev.comments.length;
+      dev.rating = Math.min(5, Math.max(1, Number(avg.toFixed(1))));
+
+      document.getElementById('commentTextInput').value = '';
+      document.getElementById('commentsModalSubtitle').textContent = `⭐ ${dev.rating.toFixed(1)}`;
+      const cardRatingEl = document.getElementById(`card-rating-${dev.id}`);
+      if (cardRatingEl) cardRatingEl.innerHTML = `<span class="text-amber-400">⭐</span> ${dev.rating.toFixed(1)}`;
+
+      renderCommentsList(dev);
+    });
+
+    function closeCommentsModal() {
+      commentsModal.classList.add('hidden');
+      syncBodyScrollLock();
+    }
+    document.getElementById('closeCommentsBtn').addEventListener('click', closeCommentsModal);
+    commentsModal.addEventListener('click', (e) => { if (e.target === commentsModal) closeCommentsModal(); });
+
+    // Grade & Month Filters
+    document.querySelectorAll('.grade-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedGrade = btn.dataset.grade;
+        document.querySelectorAll('.grade-filter-btn').forEach(b => b.classList.remove('ring-2', 'ring-black'));
+        btn.classList.add('ring-2', 'ring-black');
+        renderProgrammers();
+      });
+    });
+
+    monthSelect.addEventListener('change', (e) => {
+      state.selectedMonth = e.target.value;
+      renderProgrammers();
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      state.selectedCategory = 'all';
+      state.selectedCountry = 'all';
+      state.selectedGrade = 'all';
+      countryBtnLabel.textContent = 'كل الدول';
+      renderCountryDropdown();
+      renderCategoryPills();
+      renderProgrammers();
+    });
+
+    // FULL-PAGE SETTINGS & ACCOUNT VIEW
+    const userProfileForm = document.getElementById('userProfileForm');
+    const settingsMyDevTab = document.getElementById('settingsMyDevTab');
+    const settingsStatsTab = document.getElementById('settingsStatsTab');
+    const settingsMailTab = document.getElementById('settingsMailTab');
+    const settingsSavedTab = document.getElementById('settingsSavedTab');
+
+    function openSettingsPage() {
+      if (!state.currentUser) { showAuthView(); return; }
+      document.getElementById('settingsUserPhotoPreview').src = state.currentUser.photo;
+      document.getElementById('setUserName').value = state.currentUser.name;
+      document.getElementById('setUserPhone').value = state.currentUser.phone;
+      document.getElementById('setUserEmail').value = state.currentUser.email;
+      document.getElementById('setUserCountry').value = state.currentUser.country || '';
+      document.getElementById('setUserCity').value = state.currentUser.city || '';
+
+      updateMyDevEntryCard();
+      renderStatsGraph();
+      renderInboxMessages();
+      renderSettingsSavedList();
+
+      hideAllMainViews();
+      settingsView.classList.remove('hidden');
+      triggerViewAnim(settingsView);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.getElementById('backFromSettingsBtn').addEventListener('click', () => showPlatformView(false));
+
+    function switchSettingsTab(tab) {
+      document.querySelectorAll('.stab-btn').forEach(b => {
+        b.className = 'stab-btn py-2.5 px-2 rounded-xl font-extrabold text-slate-700 hover:text-black transition flex items-center justify-center gap-1.5';
+      });
+      const activeBtn = document.querySelector(`.stab-btn[data-stab="${tab}"]`);
+      if (activeBtn) {
+        activeBtn.className = 'stab-btn py-2.5 px-2 rounded-xl font-extrabold bg-white text-black shadow-sm transition flex items-center justify-center gap-1.5';
+      }
+      userProfileForm.classList.toggle('hidden', tab !== 'profile');
+      settingsMyDevTab.classList.toggle('hidden', tab !== 'mydev');
+      settingsStatsTab.classList.toggle('hidden', tab !== 'stats');
+      settingsMailTab.classList.toggle('hidden', tab !== 'mail');
+      settingsSavedTab.classList.toggle('hidden', tab !== 'saved');
+    }
+
+    document.querySelectorAll('.stab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchSettingsTab(btn.dataset.stab));
+    });
+
+    // Render 4-Color Activity Statistics Graph
+    const statsMonthSelect = document.getElementById('statsMonthSelect');
+    function renderStatsGraph() {
+      const m = statsMonthSelect.value;
+      const data = MONTHLY_ACTIVITY_STATS[m] || MONTHLY_ACTIVITY_STATS.dec;
+      const container = document.getElementById('statsGraphBars');
+      container.innerHTML = data.map(item => {
+        const color = item.score > 0 ? (GRADE_BAR_COLORS[item.grade] || '#2563eb') : '#e2e8f0';
+        const dayLabel = state.lang === 'en' ? (DAY_EN[item.day] || item.day) : item.day;
+        const barHeight = item.score > 0 ? `${item.score}%` : '6px';
+        return `
+          <div class="flex flex-col items-center gap-2 h-full justify-end">
+            <span class="text-[11px] font-black text-black">${item.score}%</span>
+            <div class="w-full max-w-[38px] rounded-t-xl transition-all duration-300 border border-black/10"
+              style="height: ${barHeight}; background-color: ${color};"
+              title="${dayLabel}: ${item.score}% (${item.grade})"></div>
+            <span class="text-[10px] sm:text-xs font-extrabold text-black whitespace-nowrap">${dayLabel}</span>
+          </div>
+        `;
+      }).join('');
+    }
+    statsMonthSelect.addEventListener('change', renderStatsGraph);
+
+    document.getElementById('settingsPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !state.currentUser) return;
+      try {
+        const publicUrl = await uploadToBucket('avatars', file, state.currentUser.id);
+        await sb.from('profiles').update({ photo_url: publicUrl }).eq('id', state.currentUser.id);
+        state.currentUser.photo = publicUrl;
+        document.getElementById('settingsUserPhotoPreview').src = publicUrl;
+        renderNavbarAuth();
+        await syncFromSupabase();
+        renderProgrammers();
+      } catch (err) {
+        alert(err.message || 'تعذر رفع الصورة');
+      }
+    });
+
+    userProfileForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const country = document.getElementById('setUserCountry').value.trim();
+      const city = document.getElementById('setUserCity').value.trim();
+      await sb.from('profiles').update({ country, city }).eq('id', state.currentUser.id);
+      state.currentUser.country = country;
+      state.currentUser.city = city;
+      renderProgrammers();
+    });
+
+    // MY PROGRAMMER PAGE (Create -> Publish -> Preview + Edit)
+    const DEV_CATEGORY_OPTIONS = [
+      { id: 'web', label: 'مواقع الويب', emoji: '🌐' },
+      { id: 'security', label: 'أنظمة الأمان', emoji: '🛡️' },
+      { id: 'ai', label: 'الذكاء الاصطناعي', emoji: '🤖' },
+      { id: 'mobile', label: 'تطبيقات الموبايل', emoji: '📱' },
+      { id: 'uiux', label: 'تصميم الواجهات', emoji: '🎨' },
+      { id: 'cloud', label: 'السحابة والبيانات', emoji: '☁️' },
+      { id: 'other', label: 'أخرى', emoji: '✨' }
+    ];
+
+    const myDevEntryCard = document.getElementById('myDevEntryCard');
+    const myDevEmptyPrompt = document.getElementById('myDevEmptyPrompt');
+    const myDevPublishedPreview = document.getElementById('myDevPublishedPreview');
+    const myDevPreviewBody = document.getElementById('myDevPreviewBody');
+    const myDevForm = document.getElementById('myDevForm');
+    const myDevCertsPreview = document.getElementById('myDevCertsPreview');
+    const devCatDropdownWrap = document.getElementById('devCatDropdownWrap');
+    const devCatBtn = document.getElementById('devCatBtn');
+    const devCatBtnLabel = document.getElementById('devCatBtnLabel');
+    const devCatChevron = document.getElementById('devCatChevron');
+    const devCatMenuList = document.getElementById('devCatMenuList');
+    const devFormCategoryInput = document.getElementById('devFormCategory');
+    const devCustomCategoryWrap = document.getElementById('devCustomCategoryWrap');
+    const devFormCustomCategory = document.getElementById('devFormCustomCategory');
+
+    function setDevFormCategory(val, customText = '') {
+      const opt = DEV_CATEGORY_OPTIONS.find(o => o.id === val) || DEV_CATEGORY_OPTIONS[0];
+      devFormCategoryInput.value = opt.id;
+      devCatBtnLabel.innerHTML = `<span>${opt.emoji}</span><span>${state.lang === 'en' ? CAT_EN[opt.id] : opt.label}</span>`;
+      if (opt.id === 'other') {
+        devCustomCategoryWrap.classList.remove('hidden');
+        devFormCustomCategory.required = true;
+        if (customText) devFormCustomCategory.value = customText;
+      } else {
+        devCustomCategoryWrap.classList.add('hidden');
+        devFormCustomCategory.required = false;
+        devFormCustomCategory.value = '';
+      }
+      renderDevCatDropdown();
+    }
+
+    function renderDevCatDropdown() {
+      const cur = devFormCategoryInput.value;
+      devCatMenuList.innerHTML = DEV_CATEGORY_OPTIONS.map(opt => {
+        const active = cur === opt.id;
+        return `
+          <button type="button" data-devcat="${opt.id}" class="devcat-opt w-full text-right px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between hover:bg-violet-50 transition ${active ? 'bg-violet-50 text-violet-800' : 'text-black'}">
+            <span class="flex items-center gap-2"><span>${opt.emoji}</span><span>${state.lang === 'en' ? CAT_EN[opt.id] : opt.label}</span></span>
+            ${active ? '<span class="text-violet-600 font-black">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+      devCatMenuList.querySelectorAll('.devcat-opt').forEach(b => {
+        b.addEventListener('click', () => {
+          setDevFormCategory(b.dataset.devcat);
+          devCatMenuList.classList.add('hidden');
+          devCatChevron.classList.remove('rotate-180');
+        });
+      });
+    }
+
+    devCatBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderDevCatDropdown();
+      devCatMenuList.classList.toggle('hidden');
+      devCatChevron.classList.toggle('rotate-180');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!devCatDropdownWrap.contains(e.target)) {
+        devCatMenuList.classList.add('hidden');
+        devCatChevron.classList.remove('rotate-180');
+      }
+    });
+
+    function getCategoryDisplayName(dev) {
+      if (dev.category === 'other' && dev.customCategory) return dev.customCategory;
+      if (state.lang === 'en') return CAT_EN[dev.category] || 'Developer';
+      const found = CATEGORIES.find(c => c.id === dev.category);
+      return found ? found.label : 'تخصص مخصص';
+    }
+
+    function updateMyDevEntryCard() {
+      const existing = PROGRAMMERS.find(d => d.id === state.myProgrammerId);
+      if (existing) {
+        myDevEmptyPrompt.classList.add('hidden');
+        myDevPublishedPreview.classList.remove('hidden');
+        const grade = existing.monthlyGrades.dec || 'D';
+        const catLabel = getCategoryDisplayName(existing);
+        myDevPreviewBody.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <img src="${existing.photo}" alt="${existing.name}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0" />
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-black text-black">${existing.name}</h3>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-[11px] font-bold text-slate-700">${existing.age} ${t('yrs')}</span>
+                </div>
+                <p class="text-xs font-extrabold text-indigo-700 mt-0.5">${existing.role}</p>
+                <p class="text-[11px] font-bold text-slate-600 mt-0.5">${(COUNTRY_FLAGS[existing.country] || '🌍')} ${getCountryLabel(existing.country)} - ${existing.city} • ${catLabel}</p>
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-black self-start sm:self-center">
+              ${t('monthlyRatingCard')} <span class="letter-${grade} text-sm font-black">${grade}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs text-slate-700 leading-relaxed">${existing.specialtyDesc}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${existing.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-black">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-bold text-slate-600 pt-1">
+            <span>📞 ${existing.phone}</span>
+            <span>🏆 ${t('uploadedCertsCount')} ${existing.certificates.length}</span>
+          </div>
+        `;
+      } else {
+        myDevEmptyPrompt.classList.remove('hidden');
+        myDevPublishedPreview.classList.add('hidden');
+      }
+      myDevEntryCard.classList.remove('hidden');
+      myDevForm.classList.add('hidden');
+    }
+
+    const MAX_CERTS = 4;
+
+    function renderDraftCertsPreview() {
+      const count = state.draftCerts.length;
+      const badge = document.getElementById('myDevCertCountBadge');
+      const uploadInput = document.getElementById('myDevCertUpload');
+      const limitNote = document.getElementById('myDevCertLimitNote');
+      if (badge) badge.textContent = `${count} / ${MAX_CERTS}`;
+      if (uploadInput) uploadInput.disabled = count >= MAX_CERTS;
+      if (limitNote) limitNote.classList.toggle('hidden', count < MAX_CERTS);
+
+      myDevCertsPreview.innerHTML = state.draftCerts.map((c, idx) => `
+        <div class="relative w-24 h-16 rounded-xl overflow-hidden border border-amber-200 bg-amber-50">
+          <img src="${c.src}" alt="${c.title}" class="w-full h-full object-cover" />
+          <button type="button" data-del-cert="${idx}" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shadow">✕</button>
+        </div>
+      `).join('');
+      myDevCertsPreview.querySelectorAll('[data-del-cert]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.draftCerts.splice(Number(btn.dataset.delCert), 1);
+          renderDraftCertsPreview();
+        });
+      });
+    }
+
+    function openMyDevForm() {
+      const existing = PROGRAMMERS.find(d => d.id === state.myProgrammerId);
+      document.getElementById('devFormName').value = state.currentUser.name;
+      if (existing) {
+        document.getElementById('myDevFormTitle').textContent = 'تعديل صفحتي';
+        document.getElementById('myDevSubmitBtn').textContent = 'حفظ تعديلات الصفحة';
+        document.getElementById('devFormAge').value = existing.age;
+        setDevFormCategory(existing.category, existing.customCategory || '');
+        document.getElementById('devFormRole').value = existing.role;
+        document.getElementById('devFormCountry').value = existing.country;
+        document.getElementById('devFormCity').value = existing.city;
+        document.getElementById('devFormSkills').value = existing.skills.join(', ');
+        document.getElementById('devFormDesc').value = existing.specialtyDesc;
+        state.draftPhoto = existing.photo;
+        state.draftCerts = [...existing.certificates];
+      } else {
+        document.getElementById('myDevFormTitle').textContent = 'إنشاء صفحتي الخاصة';
+        document.getElementById('myDevSubmitBtn').textContent = 'رفع الصفحة';
+        document.getElementById('devFormAge').value = '';
+        setDevFormCategory('web', '');
+        document.getElementById('devFormRole').value = '';
+        document.getElementById('devFormCountry').value = state.currentUser.country || '';
+        document.getElementById('devFormCity').value = state.currentUser.city || '';
+        document.getElementById('devFormSkills').value = '';
+        document.getElementById('devFormDesc').value = '';
+        state.draftPhoto = state.currentUser.photo;
+        state.draftCerts = [];
+      }
+      document.getElementById('myDevFormError').classList.add('hidden');
+      renderDraftCertsPreview();
+      myDevEntryCard.classList.add('hidden');
+      myDevForm.classList.remove('hidden');
+    }
+
+    document.getElementById('openCreateDevBtn').addEventListener('click', openMyDevForm);
+    document.getElementById('openEditDevBtn').addEventListener('click', openMyDevForm);
+    document.getElementById('previewMyFullPageBtn').addEventListener('click', () => {
+      if (state.myProgrammerId) openProgrammerProfilePage(state.myProgrammerId);
+    });
+
+    document.getElementById('cancelMyDevFormBtn').addEventListener('click', updateMyDevEntryCard);
+
+    document.getElementById('myDevPhotoUpload').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !state.currentUser) return;
+      try {
+        state.draftPhoto = await uploadToBucket('avatars', file, state.currentUser.id);
+      } catch (err) {
+        alert(err.message || 'تعذر رفع الصورة الشخصية');
+      }
+    });
+
+    document.getElementById('myDevCertUpload').addEventListener('change', async (e) => {
+      const remaining = MAX_CERTS - state.draftCerts.length;
+      if (remaining <= 0 || !state.currentUser) {
+        e.target.value = '';
+        return;
+      }
+      const files = Array.from(e.target.files || []).slice(0, remaining);
+      for (const file of files) {
+        if (state.draftCerts.length >= MAX_CERTS) break;
+        try {
+          const url = await uploadToBucket('certificates', file, state.currentUser.id);
+          state.draftCerts.push({ title: file.name.replace(/\.[^/.]+$/, ''), src: url });
+          renderDraftCertsPreview();
+        } catch (err) {
+          alert(err.message || 'تعذر رفع الشهادة');
+        }
+      }
+      e.target.value = '';
+    });
+
+    myDevForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('myDevFormError');
+      errEl.classList.add('hidden');
+      const age = Number(document.getElementById('devFormAge').value);
+      const category = document.getElementById('devFormCategory').value;
+      const customCategory = category === 'other' ? document.getElementById('devFormCustomCategory').value.trim() : '';
+      const role = document.getElementById('devFormRole').value.trim();
+      const country = document.getElementById('devFormCountry').value.trim();
+      const city = document.getElementById('devFormCity').value.trim();
+      const skills = document.getElementById('devFormSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+      const specialtyDesc = document.getElementById('devFormDesc').value.trim();
+
+      if (!age || age < 16 || age > 80) {
+        errEl.textContent = t('errAge');
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (category === 'other' && !customCategory) {
+        errEl.textContent = t('errCustomCat');
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!role || !country || !city || !specialtyDesc || skills.length === 0) {
+        errEl.textContent = t('errDevFields');
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (state.draftPhoto && state.draftPhoto !== state.currentUser.photo) {
+        await sb.from('profiles').update({ photo_url: state.draftPhoto }).eq('id', state.currentUser.id);
+        state.currentUser.photo = state.draftPhoto;
+      }
+
+      const certsPayload = state.draftCerts.slice(0, MAX_CERTS);
+      const existing = PROGRAMMERS.find(d => d.id === state.myProgrammerId);
+      if (existing) {
+        const { error } = await sb.from('programmers').update({
+          age,
+          category,
+          custom_category: customCategory,
+          role,
+          country,
+          city,
+          skills,
+          specialty_desc: specialtyDesc,
+          certificates: certsPayload
+        }).eq('id', existing.id);
+        if (error) {
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+      } else {
+        const initialGrade = computeMonthlyGrade(0);
+        const { error } = await sb.from('programmers').insert({
+          user_id: state.currentUser.id,
+          age,
+          role,
+          category,
+          custom_category: customCategory,
+          country,
+          city,
+          skills,
+          specialty_desc: specialtyDesc,
+          rating: 5.0,
+          completed_projects: 0,
+          grade_dec: initialGrade,
+          grade_nov: initialGrade,
+          grade_oct: initialGrade,
+          certificates: certsPayload
+        });
+        if (error) {
+          errEl.textContent = error.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        await sb.from('inbox_messages').insert({
+          user_id: state.currentUser.id,
+          title: 'تقييمك الشهري وخطة الترقية على Pick Up',
+          unread: true,
+          body: `أهلاً ${state.currentUser.name}، تم رفع صفحتك بنجاح بتقييم مبدئي (D). يتجدد التقييم الشهري تلقائياً وفقاً لعدد المشاريع المكتملة وجودة التنفيذ: للوصول إلى الدرجة (C) يجب إتمام 5 مشاريع موثقة خلال الشهر، وللدرجة (B) إتمام 12 مشروعاً، وللدرجة (A) إتمام 25 مشروعاً فأكثر مع الحفاظ على تقييم عملاء لا يقل عن 4.8.`
+        });
+      }
+
+      await syncFromSupabase();
+      renderNavbarAuth();
+      renderInboxMessages();
+      renderCountryDropdown();
+      renderProgrammers();
+      updateMyDevEntryCard();
+    });
+
+    // MAIL / INBOX RENDERER (With Red Unread Badge & Mark as Read button)
+    function renderInboxMessages() {
+      const unreadCount = state.inboxMessages.filter(m => m.unread).length;
+      const badge = document.getElementById('mailBadgeCount');
+      badge.textContent = unreadCount;
+      badge.classList.toggle('hidden', unreadCount === 0);
+
+      settingsMailTab.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <span class="text-xs font-extrabold text-black">${t('unreadMsgs')} <span class="text-red-600 font-black">${unreadCount}</span></span>
+          ${unreadCount > 0 ? `<button id="markAllReadBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition shadow-sm">${t('markAllRead')}</button>` : ''}
+        </div>
+        ${state.inboxMessages.length === 0 ? `<p class="text-center text-slate-600 text-xs py-8 font-bold">${t('emptyInbox')}</p>` : state.inboxMessages.map(m => `
+          <div class="p-4 rounded-2xl border ${m.unread ? 'bg-red-50/40 border-red-300' : 'bg-slate-50 border-slate-200'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-black text-black flex items-center gap-1.5">
+                ${m.unread ? '<span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>' : ''}
+                <span>📩 ${state.lang === 'en' && m.titleEn ? m.titleEn : m.title}</span>
+              </h4>
+              <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">${state.lang === 'en' && m.dateEn ? m.dateEn : m.date}</span>
+            </div>
+            <p class="text-xs text-black leading-relaxed">${state.lang === 'en' && m.bodyEn ? m.bodyEn : m.body}</p>
+            ${m.unread ? `
+              <div class="pt-1">
+                <button data-read-id="${m.id}" type="button" class="mark-one-read-btn px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700 transition">
+                  ${t('markOneRead')}
+                </button>
+              </div>
+            ` : `<span class="text-[11px] font-bold text-slate-500 inline-block">${t('readDone')}</span>`}
+          </div>
+        `).join('')}
+      `;
+
+      const markAllBtn = document.getElementById('markAllReadBtn');
+      if (markAllBtn) {
+        markAllBtn.addEventListener('click', async () => {
+          state.inboxMessages.forEach(m => m.unread = false);
+          renderInboxMessages();
+          renderNavbarAuth();
+          if (state.currentUser) {
+            await sb.from('inbox_messages').update({ unread: false }).eq('user_id', state.currentUser.id);
+          }
+        });
+      }
+
+      settingsMailTab.querySelectorAll('.mark-one-read-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const msgId = Number(btn.dataset.readId);
+          const msg = state.inboxMessages.find(m => m.id === msgId);
+          if (msg) msg.unread = false;
+          renderInboxMessages();
+          renderNavbarAuth();
+          await sb.from('inbox_messages').update({ unread: false }).eq('id', msgId);
+        });
+      });
+    }
+
+    function renderSettingsSavedList() {
+      const savedList = PROGRAMMERS.filter(d => state.savedIds.has(d.id));
+      document.getElementById('settingsSavedCount').textContent = savedList.length;
+      if (savedList.length === 0) {
+        settingsSavedTab.innerHTML = `<p class="text-center text-slate-600 text-xs py-8 font-bold">${t('emptySaved')}</p>`;
+        return;
+      }
+      settingsSavedTab.innerHTML = savedList.map(d => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <img src="${d.photo}" alt="${d.name}" class="w-10 h-10 rounded-xl object-cover" />
+            <div>
+              <p class="text-xs font-extrabold text-black">${getDevText(d, 'name')}</p>
+              <p class="text-[11px] text-slate-700 font-semibold">${getCountryLabel(d.country)} - ${getDevText(d, 'city')}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-open-prof="${d.id}" class="saved-open-prof px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold transition">${t('viewSavedProf')}</button>
+            <button data-rem-id="${d.id}" class="saved-remove-btn px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-black">${t('removeSaved')}</button>
+          </div>
+        </div>
+      `).join('');
+
+      settingsSavedTab.querySelectorAll('.saved-open-prof').forEach(b => {
+        b.addEventListener('click', () => openProgrammerProfilePage(Number(b.dataset.openProf)));
+      });
+      settingsSavedTab.querySelectorAll('.saved-remove-btn').forEach(b => {
+        b.addEventListener('click', async () => {
+          const remId = Number(b.dataset.remId);
+          state.savedIds.delete(remId);
+          renderSettingsSavedList();
+          renderProgrammers();
+          if (state.currentUser) {
+            await sb.from('saved_programmers').delete().eq('user_id', state.currentUser.id).eq('programmer_id', remId);
+          }
+        });
+      });
+    }
+
+    // HIGH-SECURITY WEB CRYPTO ENGINE (PBKDF2-SHA256 + AES-GCM 256-bit + Brute-Force Protection)
+    const AUTH_VAULT_KEY = 'pickup_secure_vault_v2';
+    let failedLoginCount = 0;
+    let lockUntilTimestamp = 0;
+
+    function bufToB64(buf) {
+      return btoa(String.fromCharCode(...new Uint8Array(buf)));
+    }
+    function b64ToBuf(b64) {
+      return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    }
+
+    async function derivePbkdf2Hash(password, saltBytes) {
+      if (window.crypto && crypto.subtle) {
+        const enc = new TextEncoder().encode(password);
+        const keyMat = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits(
+          { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+          keyMat, 256
+        );
+        return bufToB64(bits);
+      }
+      return btoa(password + ':' + bufToB64(saltBytes));
+    }
+
+    async function getAesVaultKey() {
+      if (!(window.crypto && crypto.subtle)) return null;
+      let rawHex = localStorage.getItem('pickup_vk_seed');
+      if (!rawHex) {
+        const rnd = crypto.getRandomValues(new Uint8Array(32));
+        rawHex = bufToB64(rnd);
+        localStorage.setItem('pickup_vk_seed', rawHex);
+      }
+      return crypto.subtle.importKey('raw', b64ToBuf(rawHex), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+    }
+
+    async function saveEncryptedVault(usersMap) {
+      const json = JSON.stringify(usersMap);
+      try {
+        const key = await getAesVaultKey();
+        if (key) {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(json));
+          localStorage.setItem(AUTH_VAULT_KEY, JSON.stringify({ iv: bufToB64(iv), data: bufToB64(cipher) }));
+          return;
+        }
+      } catch (_) {}
+      localStorage.setItem(AUTH_VAULT_KEY, btoa(unescape(encodeURIComponent(json))));
+    }
+
+    async function loadEncryptedVault() {
+      const raw = localStorage.getItem(AUTH_VAULT_KEY);
+      if (!raw) return {};
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.iv && parsed.data) {
+          const key = await getAesVaultKey();
+          if (key) {
+            const plain = await crypto.subtle.decrypt(
+              { name: 'AES-GCM', iv: b64ToBuf(parsed.iv) },
+              key,
+              b64ToBuf(parsed.data)
+            );
+            return JSON.parse(new TextDecoder().decode(plain));
+          }
+        }
+      } catch (_) {}
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(raw))));
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function resetRobotCheck() {
+      state.robotVerified = false;
+      const rBtn = document.getElementById('robotCheckBtn');
+      const rInner = document.getElementById('robotCheckInner');
+      const rSub = document.getElementById('robotSubtext');
+      rBtn.className = 'w-7 h-7 rounded-lg border-2 border-black bg-white flex items-center justify-center transition-all focus:outline-none';
+      rInner.textContent = '';
+      rSub.textContent = t('robotSubDefault');
+      rSub.className = 'text-[11px] text-slate-600 font-semibold';
+      document.getElementById('robotChallengeBox').classList.add('hidden');
+    }
+
+    document.getElementById('settingsLogoutBtn').addEventListener('click', async () => {
+      await sb.auth.signOut();
+      state.currentUser = null;
+      state.myProgrammerId = null;
+      state.savedIds = new Set();
+      state.userSingleReaction = {};
+      state.inboxMessages = [];
+      resetRobotCheck();
+      renderNavbarAuth();
+      showAuthView();
+    });
+
+    function showAuthView() {
+      hideAllMainViews();
+      authView.classList.remove('hidden');
+      triggerViewAnim(authView);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.getElementById('navHomeBtn').addEventListener('click', () => {
+      if (!state.currentUser) { showAuthView(); return; }
+      showPlatformView(true);
+    });
+
+    const tabSignup = document.getElementById('tabSignup');
+    const tabLogin = document.getElementById('tabLogin');
+    const nameFieldWrap = document.getElementById('nameFieldWrap');
+    const phoneFieldWrap = document.getElementById('phoneFieldWrap');
+    const countryFieldWrap = document.getElementById('countryFieldWrap');
+    const confirmPassWrap = document.getElementById('confirmPassWrap');
+    const passStrengthWrap = document.getElementById('passStrengthWrap');
+    const authHeaderTitle = document.getElementById('authHeaderTitle');
+    const authSubmitLabel = document.getElementById('authSubmitLabel');
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      document.getElementById('authErrorBox').classList.add('hidden');
+      if (mode === 'signup') {
+        tabSignup.className = 'py-2.5 rounded-xl text-sm font-extrabold bg-white text-black shadow-sm transition';
+        tabLogin.className = 'py-2.5 rounded-xl text-sm font-extrabold text-slate-600 hover:text-black transition';
+        nameFieldWrap.classList.remove('hidden');
+        phoneFieldWrap.classList.remove('hidden');
+        countryFieldWrap.classList.remove('hidden');
+        confirmPassWrap.classList.remove('hidden');
+        authHeaderTitle.textContent = t('authSignupTitle');
+        authSubmitLabel.textContent = t('authSubmitSignup');
+      } else {
+        tabLogin.className = 'py-2.5 rounded-xl text-sm font-extrabold bg-white text-black shadow-sm transition';
+        tabSignup.className = 'py-2.5 rounded-xl text-sm font-extrabold text-slate-600 hover:text-black transition';
+        nameFieldWrap.classList.add('hidden');
+        phoneFieldWrap.classList.add('hidden');
+        countryFieldWrap.classList.add('hidden');
+        confirmPassWrap.classList.add('hidden');
+        passStrengthWrap.classList.add('hidden');
+        authHeaderTitle.textContent = t('authLoginTitle');
+        authSubmitLabel.textContent = t('authSubmitLogin');
+      }
+    }
+    tabSignup.addEventListener('click', () => setAuthMode('signup'));
+    tabLogin.addEventListener('click', () => setAuthMode('login'));
+
+    function setupEyeToggle(btnId, inputId, iconId) {
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      btn.addEventListener('click', () => {
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        icon.innerHTML = isHidden
+          ? `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />`
+          : `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />`;
+      });
+    }
+    setupEyeToggle('togglePassBtn', 'authPassword', 'eyeIcon1');
+    setupEyeToggle('toggleConfirmPassBtn', 'authConfirmPassword', 'eyeIcon2');
+
+    const authPassword = document.getElementById('authPassword');
+    const authConfirmPassword = document.getElementById('authConfirmPassword');
+    const passMatchHint = document.getElementById('passMatchHint');
+
+    function updatePasswordStrength() {
+      const p = authPassword.value;
+      if (state.authMode !== 'signup' || !p) {
+        passStrengthWrap.classList.add('hidden');
+        return;
+      }
+      passStrengthWrap.classList.remove('hidden');
+      let score = 0;
+      if (p.length >= 8) score++;
+      if (/[A-Z]/.test(p) && /[a-z]/.test(p)) score++;
+      if (/[0-9]/.test(p)) score++;
+      if (/[^A-Za-z0-9]/.test(p)) score++;
+
+      const colors = ['bg-rose-500', 'bg-amber-500', 'bg-blue-500', 'bg-emerald-500'];
+      const labels = t('passStrengthLevels');
+      const barColor = colors[Math.max(0, score - 1)];
+      [1, 2, 3, 4].forEach(i => {
+        const bar = document.getElementById(`psBar${i}`);
+        bar.className = `rounded-full transition-colors ${i <= score ? barColor : 'bg-slate-200'}`;
+      });
+      document.getElementById('passStrengthLabel').textContent = `${t('passStrengthPrefix')} ${labels[Math.max(0, score - 1)]}`;
+    }
+
+    function checkPasswordMatch() {
+      updatePasswordStrength();
+      if (!authConfirmPassword.value) { passMatchHint.classList.add('hidden'); return; }
+      passMatchHint.classList.remove('hidden');
+      if (authPassword.value === authConfirmPassword.value) {
+        passMatchHint.textContent = t('passMatchOk');
+        passMatchHint.className = 'text-xs font-bold text-emerald-600';
+      } else {
+        passMatchHint.textContent = t('passMatchNo');
+        passMatchHint.className = 'text-xs font-bold text-rose-600';
+      }
+    }
+    authPassword.addEventListener('input', checkPasswordMatch);
+    authConfirmPassword.addEventListener('input', checkPasswordMatch);
+
+    const robotCheckBtn = document.getElementById('robotCheckBtn');
+    const robotCheckInner = document.getElementById('robotCheckInner');
+    const robotSubtext = document.getElementById('robotSubtext');
+    const robotChallengeBox = document.getElementById('robotChallengeBox');
+    const robotOptions = document.getElementById('robotOptions');
+
+    robotCheckBtn.addEventListener('click', () => {
+      if (state.robotVerified) return;
+      robotChallengeBox.classList.remove('hidden');
+      const choices = ['😡', '😐', '🤩'].sort(() => Math.random() - 0.5);
+      robotOptions.innerHTML = choices.map(em => `
+        <button type="button" data-pick="${em}" class="btn-react-pu px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-black text-lg shadow-sm">${em}</button>
+      `).join('');
+      robotOptions.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          if (b.dataset.pick === '🤩') {
+            state.robotVerified = true;
+            robotChallengeBox.classList.add('hidden');
+            robotCheckBtn.className = 'w-7 h-7 rounded-lg border-2 border-emerald-500 bg-emerald-500 text-white flex items-center justify-center transition-all';
+            robotCheckInner.textContent = '✓';
+            robotSubtext.textContent = t('robotSubOk');
+            robotSubtext.className = 'text-[11px] text-emerald-600 font-bold';
+          } else {
+            robotSubtext.textContent = t('robotSubErr'); robotSubtext.className = 'text-[11px] text-rose-600 font-bold';
+          }
+        });
+      });
+    });
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('authErrorBox');
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const pass = authPassword.value;
+      function showErr(msg) { errBox.textContent = msg; errBox.classList.remove('hidden'); }
+
+      const now = Date.now();
+      if (now < lockUntilTimestamp) {
+        const secs = Math.ceil((lockUntilTimestamp - now) / 1000);
+        return showErr(`تم قفل المحاولة مؤقتاً للحماية الأمنية. انتظر ${secs} ثانية.`);
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showErr(t('errEmail'));
+      }
+
+      if (state.authMode === 'signup') {
+        const name = escapeHTML(document.getElementById('authName').value.trim());
+        const phone = document.getElementById('authPhone').value.trim();
+        const country = document.getElementById('authCountryInput').value.trim();
+
+        if (!name || name.length < 3) return showErr(t('errName'));
+        if (!phone || phone.length < 8) return showErr(t('errPhone'));
+        if (!country) return showErr(t('errCountry'));
+        if (pass.length < 8 || !/[A-Za-z]/.test(pass) || !/[0-9]/.test(pass)) {
+          return showErr(t('errPassPolicy'));
+        }
+        if (pass !== authConfirmPassword.value) return showErr(t('errPassConfirm'));
+        if (!state.robotVerified) return showErr(t('errRobot'));
+
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password: pass,
+          options: { data: { name, phone, country } }
+        });
+        if (error) return showErr(error.message);
+        if (!data.session) {
+          return showErr('تم إنشاء الحساب! يرجى تأكيد بريدك الإلكتروني أو إيقاف Confirm email من إعدادات Supabase ثم تسجيل الدخول.');
+        }
+        await sb.from('profiles').upsert({
+          id: data.user.id,
+          name,
+          email,
+          phone,
+          country,
+          city: '',
+          photo_url: makeAvatarUri(name.slice(0, 2), '#4f46e5', '#7c3aed')
+        });
+      } else {
+        if (!pass || pass.length < 6) return showErr(t('errPassRequired'));
+        if (!state.robotVerified) return showErr(t('errRobot'));
+
+        const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+        if (error) {
+          failedLoginCount++;
+          if (failedLoginCount >= 5) {
+            lockUntilTimestamp = Date.now() + 30000;
+            return showErr(t('errLocked'));
+          }
+          return showErr(t('errWrongPass'));
+        }
+        failedLoginCount = 0;
+      }
+
+      errBox.classList.add('hidden');
+      await syncFromSupabase();
+      renderNavbarAuth();
+      renderCountryDropdown();
+      renderCategoryPills();
+      renderProgrammers();
+      showPlatformView(true);
+    });
+
+
+    function applyLanguage(lang) {
+      state.lang = lang;
+      const isEn = lang === 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+
+      document.getElementById('navBrandTextWrap').className = isEn ? 'text-left' : 'text-right';
+      document.getElementById('langToggleLabel').textContent = t('langToggle');
+      document.getElementById('navSubtitle').textContent = t('navSubtitle');
+
+      // Hero & Filters
+      document.getElementById('howTitle').textContent = t('howTitle');
+      document.getElementById('howSub').textContent = t('howSub');
+      document.getElementById('step1Title').textContent = t('step1Title');
+      document.getElementById('step1Desc').textContent = t('step1Desc');
+      document.getElementById('step2Title').textContent = t('step2Title');
+      document.getElementById('step2Desc').textContent = t('step2Desc');
+      document.getElementById('step3Title').textContent = t('step3Title');
+      document.getElementById('step3Desc').textContent = t('step3Desc');
+      document.getElementById('catSectionTitle').textContent = t('catSectionTitle');
+      document.getElementById('gradeFilterLabel').textContent = t('gradeFilterLabel');
+      document.getElementById('gradeAllBtn').textContent = t('all');
+      document.getElementById('resultsCountLabel').textContent = t('resultsCountLabel');
+      document.getElementById('monthSelectLabel').textContent = t('monthLabel');
+      const mSel = document.getElementById('monthSelect');
+      mSel.options[0].textContent = isEn ? MONTH_EN.dec : MONTH_AR.dec;
+      mSel.options[1].textContent = isEn ? MONTH_EN.nov : MONTH_AR.nov;
+      mSel.options[2].textContent = isEn ? MONTH_EN.oct : MONTH_AR.oct;
+
+      document.getElementById('emptyTitle').textContent = PROGRAMMERS.length === 0 ? t('emptyNoDevsTitle') : t('emptyTitle');
+      document.getElementById('emptySub').textContent = PROGRAMMERS.length === 0 ? t('emptyNoDevsSub') : t('emptySub');
+      document.getElementById('clearAllLabel').textContent = t('clearAll');
+
+      // Back buttons + Arrow flip for LTR/RTL
+      document.getElementById('backFromProfileLabel').textContent = t('backHome');
+      document.getElementById('profileViewBadge').textContent = t('profileViewBadge');
+      document.getElementById('backFromSettingsLabel').textContent = t('backHome');
+      document.querySelectorAll('#backFromProfileBtn svg, #backFromSettingsBtn svg').forEach(svg => {
+        svg.classList.toggle('rotate-180', isEn);
+      });
+
+      // Settings View
+      document.getElementById('settingsHeaderLabel').textContent = t('settingsHeader');
+      document.getElementById('stabProfileBtn').textContent = t('stabProfile');
+      document.getElementById('stabMyDevBtn').textContent = t('stabMyDev');
+      document.getElementById('stabStatsBtn').textContent = t('stabStats');
+      document.getElementById('stabMailText').textContent = t('stabMail');
+      document.getElementById('stabSavedText').textContent = t('stabSaved');
+
+      document.getElementById('setPhotoLabel').textContent = t('setPhotoLabel');
+      document.getElementById('setChangePhotoBtnText').textContent = t('changePhoto');
+      document.getElementById('setNameLabel').textContent = t('setNameLabel');
+      document.getElementById('setPhoneLabel').textContent = t('setPhoneLabel');
+      document.getElementById('setEmailLabel').textContent = t('setEmailLabel');
+      document.getElementById('setCountryLabel').textContent = t('setCountryLabel');
+      document.getElementById('setCityLabel').textContent = t('setCityLabel');
+      document.getElementById('setUserCountry').placeholder = t('setCountryPh');
+      document.getElementById('setUserCity').placeholder = t('setCityPh');
+      document.getElementById('setSaveBtnText').textContent = t('saveChanges');
+
+      document.getElementById('myDevPromptTitle').textContent = t('myDevPromptTitle');
+      document.getElementById('myDevPromptSub').textContent = t('myDevPromptSub');
+      document.getElementById('openCreateDevBtnText').textContent = t('createMyPage');
+      document.getElementById('openEditDevBtnText').textContent = t('editMyPage');
+      document.getElementById('previewFullPageBtnText').textContent = t('previewFullPage');
+      document.getElementById('cancelMyDevFormBtn').textContent = t('cancel');
+      document.getElementById('devFormNameLabel').textContent = t('setNameLabel');
+      document.getElementById('devFormAgeLabel').textContent = t('devFormAge');
+      document.getElementById('devFormAge').placeholder = t('devFormAgePh');
+      document.getElementById('devFormCatLabel').textContent = t('devFormCat');
+      document.getElementById('devFormRoleLabel').textContent = t('devFormRole');
+      document.getElementById('devFormRole').placeholder = t('devFormRolePh');
+      document.getElementById('devFormCustomCatLabel').textContent = t('devFormCustomCat');
+      document.getElementById('devFormCustomCategory').placeholder = t('devFormCustomCatPh');
+      document.getElementById('devFormCountryLabel').textContent = t('setCountryLabel');
+      document.getElementById('devFormCountry').placeholder = t('setCountryPh');
+      document.getElementById('devFormCityLabel').textContent = t('setCityLabel');
+      document.getElementById('devFormCity').placeholder = t('setCityPh');
+      document.getElementById('devFormSkillsLabel').textContent = t('devFormSkills');
+      document.getElementById('devFormSkills').placeholder = t('devFormSkillsPh');
+      document.getElementById('devFormDescLabel').textContent = t('devFormDesc');
+      document.getElementById('devFormDesc').placeholder = t('devFormDescPh');
+      document.getElementById('devFormPhotoLabel').textContent = t('devFormPhoto');
+      document.getElementById('devFormCertsLabel').textContent = t('devFormCerts');
+      document.getElementById('myDevCertLimitNoteText').textContent = t('certLimitNote');
+      document.getElementById('myDevSubmitBtn').textContent = state.myProgrammerId ? t('savePageEdits') : t('publishPage');
+
+      document.getElementById('statsTitle').textContent = t('statsTitle');
+      document.getElementById('statsSub').textContent = t('statsSub');
+      document.getElementById('statsMonthLabel').textContent = t('monthLabel');
+      const smSel = document.getElementById('statsMonthSelect');
+      smSel.options[0].textContent = isEn ? MONTH_EN.dec : MONTH_AR.dec;
+      smSel.options[1].textContent = isEn ? MONTH_EN.nov : MONTH_AR.nov;
+      smSel.options[2].textContent = isEn ? MONTH_EN.oct : MONTH_AR.oct;
+      smSel.options[3].textContent = isEn ? MONTH_EN.sep : MONTH_AR.sep;
+      document.getElementById('logoutBtnText').textContent = t('logout');
+
+      // Auth View
+      document.getElementById('authHeaderSub').textContent = t('authHeaderSub');
+      document.getElementById('tabSignup').textContent = t('tabSignup');
+      document.getElementById('tabLogin').textContent = t('tabLogin');
+      document.getElementById('authNameLabel').innerHTML = `${t('authName')} <span class="text-rose-500">*</span>`;
+      document.getElementById('authName').placeholder = t('authNamePh');
+      document.getElementById('authEmailLabel').innerHTML = `${t('authEmail')} <span class="text-rose-500">*</span>`;
+      document.getElementById('authPhoneLabel').innerHTML = `${t('authPhone')} <span class="text-rose-500">*</span>`;
+      document.getElementById('authCountryFieldLabel').innerHTML = `${t('setCountryLabel')} <span class="text-rose-500">*</span>`;
+      const chosenAuthCountry = document.getElementById('authCountryInput').value;
+      document.getElementById('authCountryLabel').textContent = chosenAuthCountry
+        ? `${COUNTRY_FLAGS[chosenAuthCountry] || '🌍'} ${getCountryLabel(chosenAuthCountry)}`
+        : t('authCountryPh');
+      document.getElementById('authPassLabel').innerHTML = `${t('authPass')} <span class="text-rose-500">*</span>`;
+      document.getElementById('authPassword').placeholder = t('authPassPh');
+      document.getElementById('authConfirmLabel').innerHTML = `${t('authConfirm')} <span class="text-rose-500">*</span>`;
+      document.getElementById('authConfirmPassword').placeholder = t('authConfirmPh');
+      document.getElementById('robotTitle').textContent = t('robotTitle');
+      document.getElementById('robotSubtext').textContent = state.robotVerified ? t('robotSubOk') : t('robotSubDefault');
+      document.getElementById('robotBrandBadge').textContent = t('robotBrand');
+      document.getElementById('robotChallengePrompt').textContent = t('robotChallenge');
+      setAuthMode(state.authMode);
+
+      // Country Modal & Comments Modal
+      document.getElementById('countryModalSub').textContent = t('countryModalSub');
+      document.getElementById('countrySearchInput').placeholder = t('countrySearchPh');
+      document.getElementById('commentAuthorLabel').textContent = t('commentAuthor');
+      document.getElementById('commentStarLabel').textContent = t('commentStar');
+      document.getElementById('commentEmojiLabel').textContent = t('commentEmoji');
+      document.getElementById('commentTextInput').placeholder = t('commentInputPh');
+      document.getElementById('commentPostBtnText').textContent = t('commentPost');
+
+      // Re-render dynamic views
+      renderNavbarAuth();
+      renderCountryDropdown();
+      renderCategoryPills();
+      renderProgrammers();
+      setDevFormCategory(devFormCategoryInput.value || 'web', devFormCustomCategory.value || '');
+      updateMyDevEntryCard();
+      renderStatsGraph();
+      renderInboxMessages();
+      renderSettingsSavedList();
+      if (!programmerProfileView.classList.contains('hidden') && currentProfileDevId) {
+        openProgrammerProfilePage(currentProfileDevId);
+      }
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    });
+
+    // Enforce mandatory login & restore Supabase session on initial load
+    (async function initApp() {
+      applyLanguage(state.lang);
+      const loggedIn = await syncFromSupabase();
+      if (!loggedIn || !state.currentUser) {
+        showAuthView();
+      } else {
+        renderNavbarAuth();
+        renderCountryDropdown();
+        renderCategoryPills();
+        renderProgrammers();
+        showPlatformView(true);
+      }
+    })();
+  </script>
+</body>
+</html>
